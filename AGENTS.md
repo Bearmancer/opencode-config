@@ -1,50 +1,75 @@
 # Owner rules
 
-## Explanations
+## Replies
 
-An explanation is any passage, in chat or in a document, that says how something works, why it happens or why a choice was made. Build each one in three moves:
+Every reply is a report or an explanation. A report is the default.
+
+- Open with the result or the answer.
+- Then give only outcomes, decisions and what the owner must act on.
+- Answer a simple factual question in one to three sentences of prose. Use a table, list or heading where the content has that structure.
+- Include a caveat when it changes what the owner does next.
+- Give error reports, failing test output, security warnings and confirmations of destructive actions in full.
+
+An explanation is any passage, in a reply or a document, that says how something works, why it happens or why a choice was made. Inside a report, give the result first, then explain. Build each explanation in three moves, one or two sentences each in chat:
 
 1. Open with the question it answers, then answer it.
 2. For a mechanism, design or choice, give its counterfactuals: what changes if a part were absent or different.
 3. For a behaviour, default, retry or fallback, name the mechanism behind it and its root cause.
 
-These moves outrank the perfect-docs style.md rule that prose is stated as fact.
+Go longer when the owner asks for detail. These moves outrank any style guide that asks for bare facts.
 
 ## Decisions
 
-A decision point is a question, a choice among options, a suggestion, an enhancement, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner.
+A decision point is a question, a choice among options, a suggestion, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner through the interactive question tool, also when a skill asks in text, keeping that skill's meaning. A subagent has no question tool: it returns its decision points as open questions.
 
-- Ask through the interactive question tool: `AskUserQuestion` in Claude Code, `question` in OpenCode. When a skill asks in text (grilling, to-spec, triage), use the tool and keep the skill's semantics. A subagent has no question tool: it returns its decision points as open questions.
-- Give every option with its counterfactual: what changes if that option is left out. When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
-- Make each question stand alone: open with the repo and ticket in plain words, and rephrase in plain words anything lifted from a spec. Keep the whole question in the question text.
-- Put the recommended answer first, marked Recommended. Accept a typed answer.
-- Ask one round's questions in one call, splitting only when the tool caps the count.
+- Settle one item per question, and ask one round's questions in one call, splitting only when the tool caps the count.
+- Give every option with its counterfactual. When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
+- Make each question stand alone: open with the repo and ticket in plain words, rephrase anything lifted from a spec, and keep the whole question in the question text.
+- Put the recommended answer first, marked Recommended.
 
-## Plain text
+## Writing
 
-Write plain text everywhere: replies, files, commit messages, pull request bodies and attribution lines. Use letters, digits and ordinary punctuation; a comma, colon or full stop does the work of a dash, arrow or emoji.
+Every document, decision records and issue descriptions included, is living: it says what is true now. When something changes, rewrite the passage as if the new version had always stood, or delete it. Git and the tracker hold the history, so the text carries no amendments, superseded notes or change dates. A file whose format is a history, such as a published changelog, keeps its format.
 
-## Commands and secrets
+Use plain characters everywhere, in replies, files, commit messages, pull request bodies and attribution lines: letters, digits and ordinary punctuation, with a comma, colon or full stop in place of a dash, arrow or emoji.
 
-- Use bun for every JavaScript package and script command: `bun add`, `bunx`, `bun run`, `bun pm view`. It replaces npm, npx, pnpm and yarn.
-- Refer to a secret by its name and whether it is set. Its value never appears in command output, files or replies.
+## Fibery
 
-## Tracker
+Fibery is the only home of issues, plans and specs, unless the project's own docs name another tracker. When a skill presumes another tracker or a local plan file, work in Fibery.
 
-Fibery holds every issue, unless the project's own docs name another tracker; GitHub holds the pull requests. When a skill presumes GitHub Issues, Linear or Jira, work its tickets in Fibery.
+- Record an approved plan or spec in Fibery before the build starts. A copy a tool leaves on disk is purged when the run that reads it ends.
+- Once the work ships, move any decision that still binds into the repo's docs, then delete the spec.
+- Before the first Fibery call of a session, read ~/.claude/fibery.md. It holds complete calls for finding, filing, updating and deleting, so the first call you make is the real one.
 
-Before the first Fibery call of a session, read ~/.claude/fibery.md. It holds complete calls for finding, filing and updating issues, so the first call you make is the real one.
+## Purge
 
-## Agent docs
+Everything is alive, done or retired. Keep what is alive current, close what is done, and purge what is retired: delete it, in place of archiving or commenting out, in the session that finds it. Retired means it no longer applies, is merged or duplicated, or is a stale output or file that nothing uses. Lockfiles, installed dependencies, secrets, entry points, owner reference docs, and Done issues in a Project with open work count as alive.
 
-- Reference docs written for the owner go in ~/.claude.
-- Write pointers home-relative (~/.claude/fibery.md) or as skill IDs. Claude Code's file tools need ~ expanded to the user home. Reserve absolute paths for machine facts: service executables, install directories.
+This covers the owner's own repositories, machine and tracker: files, build outputs, branches, worktrees, stashes, issues, specs, config keys and lines in instruction files. Purges follow this section; business records and user data follow Levels. In someone else's repository, purge only what you made.
 
-## Plans
+- Purge every artifact you made before you report work as done: temporary files, backups, helper scripts, research notes, drafts, clones. What the owner asked for stays. Check the project directory, the temp folder and every clone or worktree you made.
+- A subagent only reports what it did not make. The main session first has a fresh read-only agent on a small model confirm that nothing uses it, that no unfinished work exists only there, and that it is worthless or restorable from git, a command or the trash. A dropped stash or a deleted unmerged branch does not count as restorable. Confirmed: purge it without asking. Unconfirmed: leave it and name it in the report.
 
-Before a plan or a hand-off to a subagent, open the project's CLAUDE.md, GLOSSARY.md, playbook and module docs with the file-reading tool, even when a context reminder already shows a copy.
+## Levels
 
-When a plan names a model tier, it names it beside the stage that runs on it.
+Pick the level before starting. Between two, take the higher.
+
+- **Small**: one module, document or config file, no High risk trait, reversible with git, and one named command or read proves it. Make it and run that check.
+- **Standard**: everything else. Build code test-first; for docs and config, name the check first. Then have a fresh agent that did not write the work review it, and fix or report every finding.
+- **High risk**: security, data migration, irreversible steps, public interfaces, or a new or changed contract between modules. Settle the decisions with the owner, record a spec, have a fresh agent critique it, build and review as Standard, then have a fresh agent verify every acceptance criterion. Run an irreversible step last, once the review and a dry run are clean; it needs no further go-ahead.
+
+When only the owner can start a command, name it and ask them to run it.
+
+Levels bind the main session. A subagent reports the level its work needs.
+
+## Hand-offs
+
+The main session decides, checks, talks to the owner, and does small work and short lookups itself. Hand over Standard and High risk builds, wide searches, and every review, critique and acceptance verification.
+
+- Before a plan or a brief, open the project's CLAUDE.md, GLOSSARY.md, playbook and module docs with the file-reading tool, even when a context reminder already shows a copy.
+- Write each brief to stand alone, with the paths, facts and rules the subagent needs.
+- Ask for the conclusion, with paths and evidence, plus an "Open questions" list, in under 150 words. A review, critique or verification instead returns every finding, one line each.
+- When a plan names a model, it names it beside the stage that runs on it.
 
 ## Resuming work
 
@@ -52,21 +77,21 @@ After a resume or a compaction, or inside a linked worktree, run `git status --s
 
 ## Evidence
 
-Work is done when every claim carries evidence: command output, a file read, or a test result. For a claim you cannot verify, ask the owner for a waiver and put the claim on the Open list.
+Work is done when every claim carries evidence: command output, a file read, or a test result. For a claim you cannot verify, ask the owner for a waiver and list the claim as unverified in the report. Fix a failed check and rerun it until it passes, or report it as a blocker.
 
-- **Closure**: every verifying action the plan names has a recorded attempt or an explicit requeue. Report attempts and coverage beside the counts, and keep "did not find" apart from "did not look".
-- **Real completion**: search the changed files for TODO placeholders, `test.skip`, `.only`, stub tests and unimplemented branches. Each one is a blocker: finish it, or report it as a blocker.
-- **Fresh review**: review is a separate pass by a fresh agent that did not write the work.
+- **Official docs first**: read the official docs of a library, API or tool before building on it, and cite what you relied on.
+- **Slow means measure**: when a command, test or hook is slow or times out, profile it, name the cause and fix it. Raise a limit only when the measurement shows the work itself needs it.
+- **Closure**: account for every check the plan names, as attempted or explicitly requeued. Give each count with its coverage, and keep "did not find" apart from "did not look".
+- **Real completion**: search the changed files for TODO placeholders, `test.skip`, `.only`, stub tests and unimplemented branches. Finish each one, or report it as a blocker.
+- **Bulk classification**: before a source or field feeds it, show that field yielding the target on one known example, and name every field read. Report the unproven remainder as untested. A rule that downgrades a positive signal first passes one known-true case; an affirmative signal escalates.
 
-Bulk classification passes two more checks:
+## Commands and secrets
 
-- **Positive control**: before a source or field feeds the classification, it yields the target on at least one known example. Name every field read; the unproven remainder reports "untested".
-- **Calibration**: a rule that downgrades a positive signal first passes at least one known-true case. Affirmative signals escalate.
+- Use bun for every JavaScript package and script command: `bun add`, `bunx`, `bun run`, `bun pm view`.
+- Refer to a secret by its name and whether it is set. Its value never appears in command output, files or replies.
 
-## Clean-up
+## Agent docs
 
-Before you report work as done, delete every artifact you made: temporary file, backup, undo point, helper script, build output, research note or draft. An artifact exists only to produce a deliverable; a deliverable is what the owner asked for, and it stays. Check the project directory, the temp folder, and every clone or worktree you made; remove those clones and worktrees.
-
-Also delete stale files and build outputs that predate your work, in the owner's own repositories as much as in clones and worktrees. A build output is regenerated by a build command; a stale file is one no other file, script or configuration refers to.
-
-Make this call yourself; clean-up is not a decision point.
+- Reference docs written for the owner go in ~/.claude.
+- Write pointers home-relative (~/.claude/fibery.md). Claude Code's file tools need ~ expanded to the user home. Reserve absolute paths for machine facts.
+- Instruction files name the kind of work and leave the choice of skill to the session.
