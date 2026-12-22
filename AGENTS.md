@@ -24,9 +24,14 @@ A decision point is a question, a choice among options, a suggestion, an enhance
 
 Write plain text everywhere: replies, files, commit messages, pull request bodies and attribution lines. Use letters, digits and ordinary punctuation; a comma, colon or full stop does the work of a dash, arrow or emoji.
 
+## Commands and secrets
+
+- Use bun for every JavaScript package and script command: `bun add`, `bunx`, `bun run`, `bun pm view`. It replaces npm, npx, pnpm and yarn.
+- Refer to a secret by its name and whether it is set. Its value never appears in command output, files or replies.
+
 ## Tracker
 
-Fibery holds every issue; GitHub holds the pull requests. When a skill presumes GitHub Issues, Linear or Jira, work its tickets in Fibery.
+Fibery holds every issue, unless the project's own docs name another tracker; GitHub holds the pull requests. When a skill presumes GitHub Issues, Linear or Jira, work its tickets in Fibery.
 
 Before the first Fibery call of a session, read ~/.claude/fibery.md. It holds complete calls for finding, filing and updating issues, so the first call you make is the real one.
 

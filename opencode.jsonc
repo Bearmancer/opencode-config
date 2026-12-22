@@ -1,6 +1,13 @@
 {
 	"$schema": "https://opencode.ai/config.json",
 	"worktree": { "directory": ".opencode/worktrees" },
+	// Run without permission prompts in any directory, but never read .env files.
+	"permissions": [
+		{ "action": "external_directory", "resource": "*", "effect": "allow" },
+		{ "action": "read", "resource": "*.env", "effect": "deny" },
+		{ "action": "read", "resource": "*.env.*", "effect": "deny" },
+		{ "action": "read", "resource": "*.env.example", "effect": "allow" },
+	],
 	"provider": {
 		"alibaba-token-plan": {},
 	},

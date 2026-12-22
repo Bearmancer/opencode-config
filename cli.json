@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "animations": false,
+  "animations": true,
   "keybinds": {
     "session.page.up": "pageup,ctrl+alt+b,ctrl+up",
     "session.page.down": "pagedown,ctrl+alt+f,ctrl+down",
@@ -24,7 +24,8 @@
     "verbosity": "medium",
     "image_preview": true,
     "new_location": "launch",
-    "permissions": "autoaccept"
+    "permissions": "prompt",
+    "submit_scroll": "bottom"
   },
   "tabs": {
     "mode": "auto",
@@ -54,5 +55,12 @@
   "highlights": true,
   "terminal": {
     "copy": "manual"
+  },
+  "theme": {
+    "mode": "dark",
+    "name": "system"
+  },
+  "attention": {
+    "notifications": false
   }
 }
