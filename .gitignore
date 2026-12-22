@@ -1,0 +1,8 @@
+# Track only the files named here; everything else stays out.
+/*
+!/.gitignore
+!/AGENTS.md
+!/opencode.jsonc
+!/oh-my-opencode-slim.json
+!/cli.json
+!/tui-preferences.jsonc

@@ -1,0 +1,61 @@
+{
+	"$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+	"preset": "Alibaba",
+	"sessionPresetRouting": false,
+	"autoUpdate": true,
+	"backgroundJobs": {},
+	"presets": {
+		"Alibaba": {
+			"orchestrator": {
+				"model": "alibaba-token-plan/deepseek-v4.1-flash-1214",
+				"variant": "high"
+			},
+			"oracle": {
+				"model": "alibaba-token-plan/glm-5.4",
+				"variant": "max"
+			},
+			"explorer": {
+				"model": "alibaba-token-plan/qwen3.8-flash",
+				"variant": "low"
+			},
+			"fixer": {
+				"model": "alibaba-token-plan/deepseek-v4.1-flash-1214",
+				"variant": "high"
+			},
+			"designer": {
+				"model": "alibaba-token-plan/qwen4-max",
+				"variant": "xhigh"
+			},
+			"observer": {
+				"model": "alibaba-token-plan/qwen3.8-max",
+				"variant": "xhigh"
+			},
+			"council": {
+				"model": "alibaba-token-plan/qwen3.8-max",
+				"variant": "xhigh"
+			}
+		}
+	},
+	"council": {
+		"default_preset": "Alibaba",
+		"presets": {
+			"Alibaba": {
+				"simplify": {
+					"model": "alibaba-token-plan/deepseek-v4-pro",
+					"variant": "max",
+					"prompt": "SOLO-DEV AUDIT COUNCIL: one owner, no enterprise compliance/security framing — judge by maintenance cost. Verify every claim and value against live files, config, and catalogs; back each finding with a quoted probe (path/command -> result); mark unverified items UNPROBED instead of trusting them. Output: findings as claim | evidence | verdict(verified|contradicted|unprobed), plus every cross-artifact contradiction and duplicate declaration of one fact you spot. LENS SIMPLIFY: smallest working change; delete speculative config and knobs with no current owner need; prefer fewer moving parts; recommend the shorter design and name what to cut."
+				},
+				"deepen": {
+					"model": "alibaba-token-plan/glm-5.4",
+					"variant": "max",
+					"prompt": "SOLO-DEV AUDIT COUNCIL: one owner, no enterprise compliance/security framing — judge by maintenance cost. Verify every claim and value against live files, config, and catalogs; back each finding with a quoted probe (path/command -> result); mark unverified items UNPROBED instead of trusting them. Output: findings as claim | evidence | verdict(verified|contradicted|unprobed), plus every cross-artifact contradiction and duplicate declaration of one fact you spot. LENS DEEPEN: architecture review in deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality). Shallow = interface nearly as complex as implementation; apply the deletion test (a good deletion concentrates complexity); one adapter = hypothetical seam, two = real; weight recently-changed hot spots; cite files/lines where deepening pays off."
+				},
+				"drift": {
+					"model": "alibaba-token-plan/deepseek-v4.1-flash-1214",
+					"variant": "max",
+					"prompt": "SOLO-DEV AUDIT COUNCIL: one owner, no enterprise compliance/security framing — judge by maintenance cost. Verify every claim and value against live files, config, and catalogs; back each finding with a quoted probe (path/command -> result); mark unverified items UNPROBED instead of trusting them. Output: findings as claim | evidence | verdict(verified|contradicted|unprobed), plus every cross-artifact contradiction and duplicate declaration of one fact you spot. LENS DRIFT (highest priority): sprawl and drift audit — claims in docs/instructions vs enforced reality (hooks or guards claimed but absent from code), stale pinned versions, orphaned or unwired modules, config shadowing (.jsonc over .json), duplication creep across files. Every claim needs the live probe that closed or opened it; list UNPROBED items each with its exact probe command."
+				}
+			}
+		}
+	}
+}

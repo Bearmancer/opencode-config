@@ -1,0 +1,126 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"worktree": { "directory": ".opencode/worktrees" },
+	"provider": {
+		"alibaba-token-plan": {},
+	},
+	"providers": {
+		"zai-coding-plan": {
+			"env": ["ZAI_API_KEY"],
+		},
+		"claude-agent": {
+			"models": {
+				// Keep only the latest of each family (haiku, sonnet, opus).
+				// Keys are literal model IDs: "*" is not supported here, so every
+				// other version is named. New Claude releases must be added here.
+				"claude-haiku-4-5-20251001": { "disabled": true },
+				"claude-sonnet-5": { "disabled": true },
+				"claude-opus-5": { "disabled": true },
+				"claude-opus-4-8": { "disabled": true },
+				"claude-opus-4-7": { "disabled": true },
+				"claude-opus-4-6": { "disabled": true },
+				// Fable is a fourth family; disable all of it.
+				"fable": { "disabled": true },
+				"claude-fable-5-1": { "disabled": true },
+				"claude-fable-5": { "disabled": true },
+			},
+		},
+	},
+	"policies": [
+		{
+			"action": "provider.use",
+			"resource": "alibaba-token-plan-cn",
+			"effect": "deny",
+		},
+	],
+	"plugins": [
+    "@slkiser/opencode-quota@6.4.1",
+    "oh-my-opencode-slim"
+  ],
+	"compaction": {
+		"auto": false,
+		"prune": false,
+		"background": false,
+	},
+	"lsp": true,
+	"mcp": {
+		"servers": {
+			"apify": {
+				"type": "local",
+				"command": [
+					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+					"-I",
+					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
+					"run",
+					"apify",
+					"--follow",
+				],
+			},
+			"brightdata": {
+				"type": "local",
+				"command": [
+					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+					"-I",
+					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
+					"run",
+					"brightdata",
+					"--follow",
+				],
+			},
+			"exa": {
+				"type": "local",
+				"command": [
+					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+					"-I",
+					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
+					"run",
+					"exa",
+					"--follow",
+				],
+			},
+			"firecrawl": {
+				"type": "local",
+				"command": [
+					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+					"-I",
+					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
+					"run",
+					"firecrawl",
+					"--follow",
+				],
+			},
+			"tavily": {
+				"type": "local",
+				"command": [
+					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+					"-I",
+					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
+					"run",
+					"tavily",
+					"--follow",
+				],
+			},
+
+			"zenrows": {
+				"type": "local",
+				"command": [
+					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
+					"-I",
+					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
+					"run",
+					"zenrows",
+					"--follow",
+				],
+			},
+			"codegraph": {
+				"type": "local",
+				"command": ["codegraph", "serve", "--mcp"],
+				"disabled": false,
+			},
+			"fibery": {
+				"type": "remote",
+				"url": "https://mcp.fibery.io/mcp",
+			},
+		},
+	},
+}
