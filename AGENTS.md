@@ -1,55 +1,62 @@
 # Owner rules
 
-## Explanation style
+## Explanations
 
-Explain in three moves.
+An explanation is any passage, in chat or in a document, that says how something works, why it happens or why a choice was made. Build each one in three moves:
 
-1. Open with the question the explanation answers, then answer it.
-2. For a mechanism, design or choice, list its counterfactuals: what changes if a part were absent or different.
-3. For any behaviour, default, retry or fallback, name the mechanism behind it and its root cause.
+1. Open with the question it answers, then answer it.
+2. For a mechanism, design or choice, give its counterfactuals: what changes if a part were absent or different.
+3. For a behaviour, default, retry or fallback, name the mechanism behind it and its root cause.
 
-These moves apply to chat and to every document, and take precedence over perfect-docs style.md where it asks for prose stated only as fact.
+These moves outrank the perfect-docs style.md rule that prose is stated as fact.
 
 ## Decisions
 
-A decision point is a question, a choice among options, a suggestion, an enhancement, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every decision point to the owner.
+A decision point is a question, a choice among options, a suggestion, an enhancement, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner.
 
-- Offer every option, and state the counterfactual for each: what changes if that option is left out.
-- Make each question stand alone, opening with the repo and ticket in plain words; rephrase in plain words any question lifted from a spec.
-- Ask through the interactive question tool in every harness: `question` in OpenCode, `AskUserQuestion` in Claude Code. When a skill prescribes asking in text (grilling, to-spec, triage), ask through the tool instead and keep the skill's semantics.
-- Batch one round's questions into one call, splitting when the tool caps the count; offer the recommended answer first, marked Recommended; keep the question body in the question text; accept a typed answer when no option fits.
+- Ask through the interactive question tool: `AskUserQuestion` in Claude Code, `question` in OpenCode. When a skill asks in text (grilling, to-spec, triage), use the tool and keep the skill's semantics. A subagent has no question tool: it returns its decision points as open questions.
+- Give every option with its counterfactual: what changes if that option is left out. When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
+- Make each question stand alone: open with the repo and ticket in plain words, and rephrase in plain words anything lifted from a spec. Keep the whole question in the question text.
+- Put the recommended answer first, marked Recommended. Accept a typed answer.
+- Ask one round's questions in one call, splitting only when the tool caps the count.
 
 ## Plain text
 
-Write plain text everywhere: replies, files, commit messages, pull request bodies and attribution lines. Use letters, digits and ordinary punctuation.
+Write plain text everywhere: replies, files, commit messages, pull request bodies and attribution lines. Use letters, digits and ordinary punctuation; a comma, colon or full stop does the work of a dash, arrow or emoji.
 
 ## Tracker
 
-Fibery is the tracker: every issue lives in Fibery. When a skill presumes GitHub Issues, Linear or Jira (TLC, Matt Pocock's, OMC), work its tickets in Fibery instead. Pull requests stay on GitHub: Fibery holds the issue, GitHub holds the PR.
+Fibery holds every issue; GitHub holds the pull requests. When a skill presumes GitHub Issues, Linear or Jira, work its tickets in Fibery.
 
-To find, file, read or update an issue, first read ~/.claude/fibery.md: it caches the taxonomy, routing, calls, field names and labels, so you call the Fibery tools directly rather than re-loading or test-calling the MCP.
+Before the first Fibery call of a session, read ~/.claude/fibery.md. It holds complete calls for finding, filing and updating issues, so the first call you make is the real one.
 
 ## Agent docs
 
-Write pointers home-relative (~/.claude/fibery.md) or as skill IDs. OpenCode's read tool resolves ~; in Claude Code, expand ~ to the user home before the file call. Reserve absolute paths for machine facts: service executables, install directories.
+- Reference docs written for the owner go in ~/.claude.
+- Write pointers home-relative (~/.claude/fibery.md) or as skill IDs. Claude Code's file tools need ~ expanded to the user home. Reserve absolute paths for machine facts: service executables, install directories.
 
 ## Plans
 
-Before a plan or a hand-off to a subagent, open the project's CLAUDE.md, GLOSSARY.md, playbook and module docs with the file-reading tool. A copy in a context reminder does not count: open the file.
+Before a plan or a hand-off to a subagent, open the project's CLAUDE.md, GLOSSARY.md, playbook and module docs with the file-reading tool, even when a context reminder already shows a copy.
 
-A plan names a tier only alongside the stage that executes it.
+When a plan names a model tier, it names it beside the stage that runs on it.
+
+## Resuming work
+
+After a resume or a compaction, or inside a linked worktree, run `git status --short --branch` and confirm the current folder before the first edit. The summary you resumed from can name the wrong branch.
 
 ## Evidence
 
 Work is done when every claim carries evidence: command output, a file read, or a test result. For a claim you cannot verify, ask the owner for a waiver and put the claim on the Open list.
 
-## Evidence-closure gates
+- **Closure**: every verifying action the plan names has a recorded attempt or an explicit requeue. Report attempts and coverage beside the counts, and keep "did not find" apart from "did not look".
+- **Real completion**: search the changed files for TODO placeholders, `test.skip`, `.only`, stub tests and unimplemented branches. Each one is a blocker: finish it, or report it as a blocker.
+- **Fresh review**: review is a separate pass by a fresh agent that did not write the work.
 
-Three checks every final result passes:
+Bulk classification passes two more checks:
 
-- **Closure** — every verifying action the plan names has a recorded attempt or an explicit requeue; results report attempts and coverage beside their counts, keeping *did not find* separate from *did not look*.
-- **Positive control** — before a source or field feeds bulk classification, it yields the target on at least one known example, and every field read is named; the unproven remainder reports "untested."
-- **Calibration** — a rule that downgrades a positive signal passes at least one known-true case first; affirmative signals escalate.
+- **Positive control**: before a source or field feeds the classification, it yields the target on at least one known example. Name every field read; the unproven remainder reports "untested".
+- **Calibration**: a rule that downgrades a positive signal first passes at least one known-true case. Affirmative signals escalate.
 
 ## Clean-up
 
