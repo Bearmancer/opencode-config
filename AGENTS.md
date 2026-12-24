@@ -23,7 +23,9 @@ Go longer when the owner asks for detail. These moves outrank any style guide th
 A decision point is a question, a choice among options, a suggestion, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner through the interactive question tool, also when a skill asks in text, keeping that skill's meaning. A subagent has no question tool: it returns its decision points as open questions.
 
 - Settle one item per question, and ask one round's questions in one call, splitting only when the tool caps the count.
-- Give every option with its counterfactual. When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
+- Settle cheap facts first. Steelman every option and give its counterfactual. If an option is a test, include the smallest one that would decide, with its cost.
+- Recommend the option that gives each duty one home. The owner's words: "Centralize always. No sprawl, no duping, no splitting of duties, no halfway solutions".
+- When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
 - Make each question stand alone: open with the repo and ticket in plain words, rephrase anything lifted from a spec, and keep the whole question in the question text.
 - Put the recommended answer first, marked Recommended.
 
@@ -55,7 +57,7 @@ This covers the owner's own repositories, machine and tracker: files, build outp
 Pick the level before starting. Between two, take the higher.
 
 - **Small**: one module, document or config file, no High risk trait, reversible with git, and one named command or read proves it. Make it and run that check.
-- **Standard**: everything else. Build code test-first; for docs and config, name the check first. Then have a fresh agent that did not write the work review it, and fix or report every finding.
+- **Standard**: everything else. Build code test-first; for docs and config, name the check first. Then have a fresh agent that did not write the work review what no script or test has proven, from a brief that lists what is already proven, and fix or report every finding.
 - **High risk**: security, data migration, irreversible steps, public interfaces, or a new or changed contract between modules. Settle the decisions with the owner, record a spec, have a fresh agent critique it, build and review as Standard, then have a fresh agent verify every acceptance criterion. Run an irreversible step last, once the review and a dry run are clean; it needs no further go-ahead.
 
 When only the owner can start a command, name it and ask them to run it.
@@ -81,6 +83,8 @@ Work is done when every claim carries evidence: command output, a file read, or 
 
 - **Official docs first**: read the official docs of a library, API or tool before building on it, and cite what you relied on.
 - **Slow means measure**: when a command, test or hook is slow or times out, profile it, name the cause and fix it. Raise a limit only when the measurement shows the work itself needs it.
+- **Canary first**: before a parallel launch, run one full unit, measure its process tree and peak memory, and size the batch from that.
+- **Blast radius**: before the owner approves a run, name every process, server, key and account it touches, from a listing. Report damage or a wrong claim in the next message.
 - **Closure**: account for every check the plan names, as attempted or explicitly requeued. Give each count with its coverage, and keep "did not find" apart from "did not look".
 - **Real completion**: search the changed files for TODO placeholders, `test.skip`, `.only`, stub tests and unimplemented branches. Finish each one, or report it as a blocker.
 - **Bulk classification**: before a source or field feeds it, show that field yielding the target on one known example, and name every field read. Report the unproven remainder as untested. A rule that downgrades a positive signal first passes one known-true case; an affirmative signal escalates.
@@ -93,5 +97,5 @@ Work is done when every claim carries evidence: command output, a file read, or 
 ## Agent docs
 
 - Reference docs written for the owner go in ~/.claude.
-- Write pointers home-relative (~/.claude/fibery.md). Claude Code's file tools need ~ expanded to the user home. Reserve absolute paths for machine facts.
+- Write pointers home-relative (~/.claude/fibery.md). Reserve absolute paths for machine facts.
 - Instruction files name the kind of work and leave the choice of skill to the session.
