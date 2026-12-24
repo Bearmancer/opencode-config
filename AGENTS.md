@@ -83,7 +83,7 @@ Work is done when every claim carries evidence: command output, a file read, or 
 
 - **Official docs first**: read the official docs of a library, API or tool before building on it, and cite what you relied on.
 - **Slow means measure**: when a command, test or hook is slow or times out, profile it, name the cause and fix it. Raise a limit only when the measurement shows the work itself needs it.
-- **Canary first**: before a parallel launch, run one full unit, measure its process tree and peak memory, and size the batch from that.
+- **Canary first**: before a parallel launch of local processes, run one full unit, measure its process tree and peak memory, and size the batch from that. Agents whose models run remotely start together.
 - **Blast radius**: before the owner approves a run, name every process, server, key and account it touches, from a listing. Report damage or a wrong claim in the next message.
 - **Closure**: account for every check the plan names, as attempted or explicitly requeued. Give each count with its coverage, and keep "did not find" apart from "did not look".
 - **Real completion**: search the changed files for TODO placeholders, `test.skip`, `.only`, stub tests and unimplemented branches. Finish each one, or report it as a blocker.
