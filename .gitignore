@@ -7,4 +7,5 @@
 !/cli.json
 !/tui-preferences.jsonc
 !/plugins/
+!/hooks/
 node_modules/
