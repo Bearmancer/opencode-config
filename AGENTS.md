@@ -26,7 +26,7 @@ A decision point is a question, a choice among options, a suggestion, an improve
 - Settle cheap facts first. Steelman every option and give its counterfactual. If an option is a test, include the smallest one that would decide, with its cost.
 - Recommend the option that gives each duty one home. The owner's words: "Centralize always. No sprawl, no duping, no splitting of duties, no halfway solutions".
 - When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
-- Make each question stand alone: open with the repo and ticket in plain words, rephrase anything lifted from a spec, and keep the whole question in the question text.
+- Make each question stand alone: open with the repo and ticket in plain words, rephrase anything lifted from a spec, and keep the whole question in the question text. Explain each term in plain words or leave it out. When the owner answers with a question, answer it in chat, then ask again.
 - Put the recommended answer first, marked Recommended.
 
 ## Writing
