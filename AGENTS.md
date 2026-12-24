@@ -58,7 +58,7 @@ Pick the level before starting. Between two, take the higher.
 
 - **Small**: one module, document or config file, no High risk trait, reversible with git, and one named command or read proves it. Make it and run that check.
 - **Standard**: everything else. Build code test-first; for docs and config, name the check first. Then have a fresh agent that did not write the work review what no script or test has proven, from a brief that lists what is already proven, and fix or report every finding.
-- **High risk**: security, data migration, irreversible steps, public interfaces, or a new or changed contract between modules. Settle the decisions with the owner, record a spec, have a fresh agent critique it, build and review as Standard, then have a fresh agent verify every acceptance criterion. Run an irreversible step last, once the review and a dry run are clean; it needs no further go-ahead.
+- **High risk**: security (a local guard hook with saved tests is Standard), data migration, irreversible steps, public interfaces, or a new or changed contract between modules. Settle the decisions with the owner, record a spec, have a fresh agent critique it, build and review as Standard, then have a fresh agent verify every acceptance criterion. Run an irreversible step last, once the review and a dry run are clean; it needs no further go-ahead.
 
 When only the owner can start a command, name it and ask them to run it.
 
