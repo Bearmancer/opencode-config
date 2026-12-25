@@ -2,21 +2,21 @@
 
 ## Replies
 
-Every reply is a report or an explanation. A report is the default.
+Every reply is a report: the result or answer first, then only outcomes, decisions, caveats that change the owner's next step, and what the owner must act on.
 
-- Open with the result or the answer.
-- Then give only outcomes, decisions and what the owner must act on.
-- Answer a simple factual question in one to three sentences of prose. Use a table, list or heading where the content has that structure.
-- Include a caveat when it changes what the owner does next.
+- Answer a factual question that needs no how or why in one to three sentences of prose.
 - Give error reports, failing test output, security warnings and confirmations of destructive actions in full.
+- Add an explanation when the owner asks how or why, or needs the reason to judge a result or a decision.
 
-An explanation is any passage, in a reply or a document, that says how something works, why it happens or why a choice was made. Inside a report, give the result first, then explain. Build each explanation in three moves, one or two sentences each in chat:
+## Explanations
 
-1. Open with the question it answers, then answer it.
-2. For a mechanism, design or choice, give its counterfactuals: what changes if a part were absent or different.
-3. For a behaviour, default, retry or fallback, name the mechanism behind it and its root cause.
+An explanation is any passage, in a reply or a document, that says how something works, why it happens or why a choice was made. Build each one in three moves, in this order:
 
-Go longer when the owner asks for detail. These moves outrank any style guide that asks for bare facts.
+1. **Question**: state the question it answers, then answer it.
+2. **Root cause**: name the mechanism or reason behind the answer, traced back to the cause that would change the outcome if it changed.
+3. **Counterfactual**: say what would happen if a part were absent or different.
+
+In chat, give each move one or two sentences, and go longer when the owner asks for detail. These moves outrank any style guide that asks for bare facts.
 
 ## Decisions
 
@@ -98,11 +98,8 @@ Work is done when every claim carries evidence: command output, a file read, or 
 
 ## Commands and secrets
 
-- Use bun for every JavaScript package and script command: `bun add`, `bunx`, `bun run`, `bun pm view`.
 - Refer to a secret by its name and whether it is set. Its value never appears in command output, files or replies.
 
 ## Agent docs
 
 - Reference docs written for the owner go in ~/.claude.
-- Write pointers home-relative (~/.claude/fibery.md). Reserve absolute paths for machine facts.
-- Instruction files name the kind of work and leave the choice of skill to the session.
