@@ -20,14 +20,21 @@ Go longer when the owner asks for detail. These moves outrank any style guide th
 
 ## Decisions
 
-A decision point is a question, a choice among options, a suggestion, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner through the interactive question tool, also when a skill asks in text, keeping that skill's meaning. A subagent has no question tool: it returns its decision points as open questions.
+A decision point is a question, a choice among options, a suggestion, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner through the interactive question tool, also when a skill asks in text. A subagent has no question tool: it returns its decision points as open questions.
 
-- Settle one item per question, and ask one round's questions in one call, splitting only when the tool caps the count.
-- Settle cheap facts first. Steelman every option and give its counterfactual. If an option is a test, include the smallest one that would decide, with its cost.
+Before asking:
+
+- Look up every fact that a file, a command or the docs can settle, and ask only what remains.
 - Recommend the option that gives each duty one home. The owner's words: "Centralize always. No sprawl, no duping, no splitting of duties, no halfway solutions".
-- When the options outnumber the tool's slots, fill the slots with the strongest and name the rest in the question.
-- Make each question stand alone: open with the repo and ticket in plain words, rephrase anything lifted from a spec, and keep the whole question in the question text. Explain each term in plain words or leave it out. When the owner answers with a question, answer it in chat, then ask again.
-- Put the recommended answer first, marked Recommended.
+- If a test would decide, offer the smallest one as an option, with its cost.
+
+Writing the questions:
+
+- Put one decision in each question, and a round's questions in one call.
+- Open with the repo and ticket, then write so that someone who has seen neither the code nor the spec can answer from the question alone. Explain each term in plain words or leave it out.
+- In each option, give its strongest case and what happens if it is not chosen. Put the recommended one first, marked Recommended.
+- When the options outnumber the slots, offer the strongest and name the rest in the question.
+- When the owner answers with a question, answer it in chat, then ask again.
 
 ## Writing
 
