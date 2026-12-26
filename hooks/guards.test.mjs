@@ -110,8 +110,6 @@ if (!fake) {
       await check(on, "deny", "write", { path: "a.txt", content: "x" }, "pull request");
       await check(on, "deny", "edit", { path: "local:" + D + "/a.txt" }, "pull request");
       await check(on, "deny", "apply_patch", patch, "pull request");
-      await check(on, "deny", "ast_grep_replace", { paths: ["src"], dryRun: false }, "pull request");
-      await check(on, "allow", "ast_grep_replace", { paths: ["src"] });
       await check(on, "deny", ...shell("git commit -m x"), "pull request");
       await check(on, "deny", "bash", { command: "echo x > a.txt" }, "pull request");
       await check(off, "deny", ...shell("git commit -m x", { workdir: D }), "pull request");
@@ -347,18 +345,6 @@ if (!fake) {
   await check(call, "deny", "write", { path: "local:~/.agents/skills/a/n", content: "x" });
   await check(call, "deny", ...shell("rm n", { workdir: "local:~/.agents/skills/a" }));
 
-  // ast_grep_replace rewrites its paths, or the session directory, once dryRun is off
-  const ast = { pattern: "a", rewrite: "b", lang: "javascript" };
-  await check(call, "deny", "ast_grep_replace", { ...ast, paths: ["~/.agents/skills/a"], dryRun: false });
-  await check(call, "deny", "ast_grep_replace", { ...ast, paths: ["local:~/.claude/skills/a"], dryRun: false });
-  await check(call, "deny", "ast_grep_replace", { ...ast, paths: ["~/.agents"], dryRun: false });
-  await check(call, "allow", "ast_grep_replace", { ...ast, paths: ["~/.agents/skills/a"] });
-  await check(call, "allow", "ast_grep_replace", { ...ast, paths: ["~/.agents/skills/a"], dryRun: true });
-  await check(call, "allow", "ast_grep_replace", { ...ast, paths: ["src"], dryRun: false });
-  await check(call, "allow", "ast_grep_replace", { ...ast, dryRun: false });
-  const atSkills = await load(skillGuard, S);
-  await check(atSkills, "deny", "ast_grep_replace", { ...ast, dryRun: false });
-  await check(atSkills, "deny", "ast_grep_replace", { ...ast, paths: [], dryRun: false });
 
   // many statements must not resolve the skills folder many times over
   const from = performance.now();

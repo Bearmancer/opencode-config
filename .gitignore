@@ -3,7 +3,6 @@
 !/.gitignore
 !/AGENTS.md
 !/opencode.jsonc
-!/oh-my-opencode-slim.json
 !/cli.json
 !/tui-preferences.jsonc
 !/plugins/

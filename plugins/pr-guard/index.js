@@ -21,10 +21,6 @@ function claudeCalls(tool, input, directory) {
     const paths = [input.path, ...[...patched].map((m) => m[1])].filter(Boolean);
     return paths.map((p) => ({ tool_name: "Write", tool_input: { file_path: plain(p) }, cwd }));
   }
-  if (tool === "ast_grep_replace") {
-    const paths = input.paths?.length ? input.paths : ["."];
-    return paths.map((p) => ({ tool_name: tool, tool_input: { path: plain(p), dryRun: input.dryRun ?? true }, cwd }));
-  }
   const start = input.workdir ? resolve(directory, plain(input.workdir)) : directory;
   return [{ tool_name: shellTool(), tool_input: { command: String(input.command || "") }, cwd: start }];
 }
@@ -43,7 +39,7 @@ export default {
     await ctx.tool.hook("execute.before", async (event) => {
       const tool = String(event.tool);
       const shell = tool === "bash" || tool === "shell";
-      if (!shell && !EDIT_TOOLS.has(tool) && tool !== "ast_grep_replace") return;
+      if (!shell && !EDIT_TOOLS.has(tool)) return;
       const input = event.input || {};
       let reason;
       try {

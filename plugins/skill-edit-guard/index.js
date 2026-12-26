@@ -15,7 +15,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const EDIT_TOOLS = new Set(["write", "edit", "multiedit", "patch", "apply_patch", "ast_grep_replace"]);
+const EDIT_TOOLS = new Set(["write", "edit", "multiedit", "patch", "apply_patch"]);
 // every path these name is written
 const WRITERS = /^(?:rm|rmdir|rd|del|erase|ri|remove-item|mv|move|move-item|mi|ren|rni|rename|rename-item|tee|tee-object|truncate|touch|shred|unlink|mkdir|md|new-item|ni|set-content|sc|add-content|ac|out-file|clear-content|clc|chmod|chown)$/;
 // only the destination of these is written
@@ -247,15 +247,6 @@ export default {
       const directory = session?.location?.directory ?? ctx.location.directory;
       const tree = skillsTree(home);
 
-      if (tool === "ast_grep_replace") {
-        // it rewrites files only with dryRun off, under its paths or else the whole session folder
-        if (String(input.dryRun) !== "false") return;
-        for (const target of input.paths?.length ? input.paths : ["."]) {
-          const p = tree.resolveIn(directory, target);
-          if (tree.inside(p) || tree.holds(p)) throw new Error(MESSAGE);
-        }
-        return;
-      }
       if (!shell) {
         const patched = String(input.patchText ?? "").matchAll(/^\s*\*\*\* (?:(?:Add|Update|Delete) File|Move to): *(.+?)\s*$/gm);
         const targets = [input.path, ...[...patched].map((m) => m[1])].filter(Boolean);
