@@ -1,4 +1,4 @@
-// Cases for repo-guard.mjs. hooks/pre-commit runs them; by hand: node hooks/repo-guard.test.mjs
+// Cases for repo-guard.mjs. hooks/pre-commit runs them; by hand: bun hooks/repo-guard.test.mjs
 // TIMINGS=1 also prints how long the large inputs take.
 // The commands are only strings handed to decide(); nothing here runs them.
 import { homedir } from 'node:os';

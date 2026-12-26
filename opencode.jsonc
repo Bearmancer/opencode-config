@@ -49,8 +49,7 @@
 		},
 	],
 	"plugins": [
-    "@slkiser/opencode-quota",
-    "oh-my-opencode-slim"
+    "@slkiser/opencode-quota"
   ],
 	"compaction": {
 		"auto": true,

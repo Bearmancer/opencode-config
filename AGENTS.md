@@ -39,9 +39,16 @@ Use plain characters everywhere, in replies, files, commit messages, pull reques
 
 Fibery is the only home of issues, plans and specs, unless the project's own docs name another tracker. When a skill presumes another tracker or a local plan file, work in Fibery.
 
-- Record an approved plan or spec in Fibery before the build starts. A copy a tool leaves on disk is purged when the run that reads it ends.
-- Once the work ships, move any decision that still binds into the repo's docs, then delete the spec.
-- Before the first Fibery call of a session, read ~/.claude/fibery.md. It holds complete calls for finding, filing, updating and deleting, so the first call you make is the real one.
+- Work lives in the space `Dev`: Repo > Project > Issue, with written records in `Dev/Document`. Match the Repo by `Dev/GitHub` against the git remote, else by name, and read repos and projects live.
+- Search issues before filing and update the one that fits. A Project is a topic inside its Repo, named after the topic; ask before creating one.
+- An issue's description is its plan and current position: rewrite it in place for progress and findings instead of commenting. Read its comments too, which can hold older answers.
+- Finish an issue as Done. Delete one that is duplicated or no longer applies. A rejected request instead gets the label `wontfix`, the reason in its description and the state Canceled.
+- Search the `wontfix` issues before triaging a request: add anything new to a match and delete the repeat, or reopen and rewrite the match to reconsider it. A request already built is Done, without `wontfix`, with where it lives in its description.
+- When a Project has issues and every one is Done, Canceled or Duplicate, read with no row limit, move any rejection that still binds into the repo's docs, then delete the issues and the Project. Its documents survive that, so delete or relink each.
+- A copy of a plan that a tool leaves on disk is purged when the run that reads it ends.
+- Record an approved plan or spec before the build starts, a spec as a `Dev/Document` of type Spec linked to its Project and issues. Once the work ships, move any decision that still binds into the repo's docs, then delete the spec.
+- Wayfinding: the map is an issue labelled `wayfinder:map` with the map body as its description; each child sets `Dev/Parent Issue` and a `wayfinder:<type>` label and keeps its findings in its own description, in place of a research branch. Next is the first Todo child by ascending `fibery/rank` with no open blocker; claim it as In Progress before anything else. A resolved child is Done and listed, as a link with a one-line gist, under the map's "Decisions so far"; a dropped one is Canceled and listed under "Out of scope" with the reason.
+- Report every issue you touch by public id, and by url while it exists.
 
 ## Purge
 
@@ -73,10 +80,6 @@ The main session decides, checks, talks to the owner, and does small work and sh
 - Ask for the conclusion, with paths and evidence, plus an "Open questions" list, in under 150 words. A review, critique or verification instead returns every finding, one line each.
 - When a plan names a model, it names it beside the stage that runs on it.
 
-## Resuming work
-
-After a resume or a compaction, or inside a linked worktree, run `git status --short --branch` and confirm the current folder before the first edit. The summary you resumed from can name the wrong branch.
-
 ## Evidence
 
 Work is done when every claim carries evidence: command output, a file read, or a test result. For a claim you cannot verify, ask the owner for a waiver and list the claim as unverified in the report. Fix a failed check and rerun it until it passes, or report it as a blocker.
@@ -97,5 +100,5 @@ Work is done when every claim carries evidence: command output, a file read, or 
 ## Agent docs
 
 - Reference docs written for the owner go in ~/.claude.
-- Write pointers home-relative (~/.claude/fibery.md). Reserve absolute paths for machine facts.
+- Write pointers home-relative (~/.claude/settings.json). Reserve absolute paths for machine facts.
 - Instruction files name the kind of work and leave the choice of skill to the session.
