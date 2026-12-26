@@ -345,7 +345,6 @@ if (!fake) {
   await check(call, "deny", "write", { path: "local:~/.agents/skills/a/n", content: "x" });
   await check(call, "deny", ...shell("rm n", { workdir: "local:~/.agents/skills/a" }));
 
-
   // many statements must not resolve the skills folder many times over
   const from = performance.now();
   await check(call, "allow", ...shell("rm x; ".repeat(800)));
