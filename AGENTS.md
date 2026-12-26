@@ -40,6 +40,7 @@ Use plain characters everywhere, replies, files, commit messages, pull request b
 Fibery is the only home of issues, plans and specs, unless the project's own docs name another tracker. A skill that presumes another tracker or a local plan file works in Fibery.
 
 - Work lives in the space `Dev`: Repo, then Project, then Issue, with written records in `Dev/Document`. Match the Repo by `Dev/GitHub` against the git remote, else by name, and read repos and projects live.
+- Resolve entities by name, and keep their ids out of docs and code. `Dev/Labels` is a plain array on create and `{add, remove}` on update, `Dev/Blocked By` takes entity ids, and a comment's text is read through its `comment/document-secret`.
 - Search before filing, and update the issue that fits. A Project is a topic inside its Repo, named after the topic: ask before creating one.
 - An issue's description holds only what is current: its plan, position and findings, kept minimal. With every edit to an issue, add a short comment that says what changed. Read the comments too, which can hold older answers.
 - A finished issue is Done and stays. Delete an issue only when it no longer applies, is stale or duplicates another. A rejected request gets the label `wontfix`, the reason in its description and the state Canceled.
@@ -71,7 +72,7 @@ When only the owner can start a command, name it and ask them to run it.
 
 The main session decides, checks, talks to the owner, and does small work and short lookups itself. It hands over Standard and High risk builds, wide searches, and every review, critique and acceptance verification.
 
-- Before a plan or a brief, open the project's CLAUDE.md, GLOSSARY.md, playbook and module docs with the file-reading tool, even when a context reminder already shows a copy.
+- Before a plan or a brief, open the project's CLAUDE.md, GLOSSARY.md and the docs of the module concerned with the file-reading tool, even when a context reminder already shows a copy.
 - A brief stands alone, with the paths, facts and rules the subagent needs.
 - Ask for the conclusion, with paths and evidence, plus an "Open questions" list, in under 150 words. A review, critique or verification returns every finding instead, one line each.
 - A plan that names a model names it beside the stage it runs.
