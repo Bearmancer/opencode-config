@@ -16,6 +16,10 @@
 		{ "action": "edit", "resource": ".claude/*", "effect": "deny" },
 		{ "action": "edit", "resource": "*/.claude/*", "effect": "deny" },
 	],
+	// The built-in explore agent starts from deny-all, which leaves out skills.
+	"agents": {
+		"explore": { "permissions": [{ "action": "skill", "resource": "*", "effect": "allow" }] },
+	},
 	"provider": {
 		"alibaba-token-plan": {},
 	},
@@ -64,34 +68,28 @@
 		"servers": {
 			"apify": {
 				"type": "local",
-				"command": ["python", "-I", "rotate.py", "run", "apify", "--follow"],
-				"cwd": "~/.agents/skills/mcp-key-rotation",
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "apify", "--follow"],
 			},
 			"brightdata": {
 				"type": "local",
-				"command": ["python", "-I", "rotate.py", "run", "brightdata", "--follow"],
-				"cwd": "~/.agents/skills/mcp-key-rotation",
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "brightdata", "--follow"],
 			},
 			"exa": {
 				"type": "local",
-				"command": ["python", "-I", "rotate.py", "run", "exa", "--follow"],
-				"cwd": "~/.agents/skills/mcp-key-rotation",
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "exa", "--follow"],
 			},
 			"firecrawl": {
 				"type": "local",
-				"command": ["python", "-I", "rotate.py", "run", "firecrawl", "--follow"],
-				"cwd": "~/.agents/skills/mcp-key-rotation",
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "firecrawl", "--follow"],
 			},
 			"tavily": {
 				"type": "local",
-				"command": ["python", "-I", "rotate.py", "run", "tavily", "--follow"],
-				"cwd": "~/.agents/skills/mcp-key-rotation",
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "tavily", "--follow"],
 			},
 
 			"zenrows": {
 				"type": "local",
-				"command": ["python", "-I", "rotate.py", "run", "zenrows", "--follow"],
-				"cwd": "~/.agents/skills/mcp-key-rotation",
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "zenrows", "--follow"],
 			},
 			"codegraph": {
 				"type": "local",

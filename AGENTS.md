@@ -73,7 +73,7 @@ When only the owner can start a command, name it and ask them to run it.
 The main session decides, checks, talks to the owner, and does small work and short lookups itself. It hands over Standard and High risk builds, wide searches, and every review, critique and acceptance verification.
 
 - Before a plan or a brief, open the project's CLAUDE.md, GLOSSARY.md and the docs of the module concerned with the file-reading tool, even when a context reminder already shows a copy.
-- A brief stands alone, with the paths, facts and rules the subagent needs.
+- A brief stands alone, with the paths, facts and rules the subagent needs. A brief to gather information also tells the subagent to invoke each skill that fits the work before it searches.
 - Ask for the conclusion, with paths and evidence, plus an "Open questions" list, in under 150 words. A review, critique or verification returns every finding instead, one line each.
 - A plan that names a model names it beside the stage it runs.
 
