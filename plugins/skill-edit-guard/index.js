@@ -65,13 +65,14 @@ function real(p) {
   }
 }
 
-// the folders that hold the plugin's skills, each in <folder>/<id>/SKILL.md beside the plugin's package.json
+// the plugin's folders, each with its skills in <folder>/skills/<id>/SKILL.md. The whole folder counts, because its
+// package.json is what tells it from others.
 async function pluginFolders(ctx) {
   const { data } = await ctx.skill.list();
-  const folders = new Set(data.map((skill) => path.dirname(path.dirname(skill.path))));
+  const folders = new Set(data.map((skill) => path.resolve(path.dirname(skill.path), "../..")));
   return [...folders].filter((folder) => {
     try {
-      return JSON.parse(fs.readFileSync(path.join(folder, "../package.json"), "utf8")).name === PLUGIN;
+      return JSON.parse(fs.readFileSync(path.join(folder, "package.json"), "utf8")).name === PLUGIN;
     } catch {
       return false;
     }

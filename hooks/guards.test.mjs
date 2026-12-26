@@ -383,6 +383,8 @@ if (!fake) {
     await check(guarded, "deny", "apply_patch", patch(`~/${root}/skills/c/SKILL.md`), "skill-edit-guard");
     await check(guarded, "deny", ...shell(`rm "${P}/b/SKILL.md"`), "read-only");
     await check(guarded, "deny", ...shell(`rm -rf "${F}/${root}"`), "read-only");
+    await check(guarded, "deny", ...shell(`rm "${F}/${root}/package.json"`), "read-only");
+    await check(guarded, "deny", "write", { path: `${F}/${root}/package.json`, content: "{}" }, "skill-edit-guard");
     await check(guarded, "deny", ...shell("sed -i s/a/b/ SKILL.md", { workdir: `${P}/b` }), "read-only");
     await check(guarded, "allow", ...shell(`cat "${P}/b/SKILL.md"`));
     await check(guarded, "allow", "write", { path: `~/${other}/skills/b/SKILL.md`, content: "x" });
