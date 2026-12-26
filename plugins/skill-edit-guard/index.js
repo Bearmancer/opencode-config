@@ -1,5 +1,5 @@
-// Owner guard: ~/.agents/skills is read-only for OpenCode agents, by tool or by shell, also when reached
-// through the ~/.claude/skills links. Changes to installed skills go to the owner.
+// Owner guard: ~/.agents/skills and the ~/.bearmancer-skills clone are read-only for OpenCode agents, by tool
+// or by shell, also when reached through the ~/.claude/skills links. Changes to installed skills go to the owner.
 // OpenCode loads this file from the plugins folder. The shell parser is ~/.claude/hooks/shell-statements.mjs.
 //
 // KNOWN LIMITS (it prevents accidents, it is not a security boundary):
@@ -46,7 +46,7 @@ const GIT_READS = {
 const GIT_VALUED = /^(?:-b|-o|-c|-j|-u|--branch|--depth|--origin|--config|--jobs|--reference|--template|--upload-pack|--filter|--initial-branch|--shallow-since|--shallow-exclude|--server-option|--object-format)$/;
 
 const MESSAGE =
-  "skill-edit-guard: ~/.agents/skills is read-only material. Do not edit it directly. Hand the owner the exact file paths, line numbers and replacements (or a patch), then re-read the file after the owner says it is applied; continue only if the change is on disk.";
+  "skill-edit-guard: ~/.agents/skills and ~/.bearmancer-skills are read-only material. Do not edit it directly. Hand the owner the exact file paths, line numbers and replacements (or a patch), then re-read the file after the owner says it is applied; continue only if the change is on disk.";
 
 const slashed = (p) => p.replace(/\\/g, "/").toLowerCase().replace(/\/+$/, "");
 
@@ -77,7 +77,7 @@ function skillsTree(home) {
     if (!known.has(p)) known.set(p, p.length < 1000 ? [slashed(p), slashed(real(p))] : [slashed(p)]);
     return known.get(p);
   };
-  const roots = forms(path.join(home, ".agents", "skills"));
+  const roots = [path.join(home, ".agents", "skills"), path.join(home, ".bearmancer-skills")].flatMap(forms);
   const test = (p, match) => forms(p).some((f) => roots.some((r) => match(f, r)));
   const inside = (p) => test(p, (f, r) => f === r || f.startsWith(r + "/"));
   const holds = (p) => test(p, (f, r) => r.startsWith(f + "/"));

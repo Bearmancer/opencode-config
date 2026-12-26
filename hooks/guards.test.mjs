@@ -197,11 +197,15 @@ if (!fake) {
   await check(call, "allow", "write", { path: "ok.txt", content: "~/.agents/skills" });
   await check(call, "allow", "write", { path: "~/.claude/skills/own/SKILL.md", content: "x" });
   await check(call, "allow", "read", { path: `${S}/a/SKILL.md` });
+  await check(call, "deny", "write", { path: "~/.bearmancer-skills/skills/a/SKILL.md", content: "x" }, "skill-edit-guard");
   await check(call, "allow", "grep", { pattern: "a => b", path: S });
 
   const deny = [
     "rm ~/.agents/skills/a/SKILL.md",
     "rm -rf ~/.agents/skills",
+    "rm -rf ~/.bearmancer-skills",
+    "echo x > ~/.bearmancer-skills/skills/a/SKILL.md",
+    "git -C ~/.bearmancer-skills checkout .",
     "rm -rf ~/.agents",
     "rm -rf ~/.claude/skills/a",
     "mv ~/.agents/skills/a/SKILL.md /tmp/x",
@@ -295,6 +299,7 @@ if (!fake) {
     // too long to be on disk, and too deep to look up there
     "rm " + "a/".repeat(50_000) + "skills.txt",
     "git -C ~/.agents/skills log",
+    "git -C ~/.bearmancer-skills log",
     "git -C ~/.agents/skills stash list",
     "git -C ~/.agents/skills worktree list",
     "git -C ~/.agents/skills submodule status",
