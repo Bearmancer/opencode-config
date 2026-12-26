@@ -2,31 +2,39 @@
 
 ## Replies
 
-A reply is a report, unless the owner asks how or why.
+Every reply is a report: the result or answer first, then only outcomes, decisions, caveats that change the owner's next step, and what the owner must act on.
 
-- Open with the result or the answer. Then give only outcomes, decisions and what the owner must act on.
-- Answer a simple factual question in one to three sentences. Use a table, list or heading where the content has that shape.
-- Add a caveat only when it changes what the owner does next.
-- Give errors, failing test output, security warnings and confirmations of destructive actions in full.
+- Answer a factual question that needs no how or why in one to three sentences of prose.
+- Give error reports, failing test output, security warnings and confirmations of destructive actions in full.
+- Add an explanation when the owner asks how or why, or needs the reason to judge a result or a decision.
+- When only the owner can run a step, give it unasked as one line ready to paste: absolute paths, commands chained with `;`.
 
-An explanation is any passage, in a reply or a document, that says how something works, why it happens or why a choice was made. In a report it comes after the result. Build it in three moves, one or two sentences each in chat, longer when the owner asks:
+## Explanations
 
-1. Open with the question it answers, then answer it.
-2. For a mechanism, design or choice, say what would change if a part were absent or different.
-3. For a behaviour, default, retry or fallback, name the mechanism behind it and its root cause.
+An explanation is any passage, in a reply or a document, that says how something works, why it happens or why a choice was made. Build each one in three moves, in this order:
 
-These moves outrank a style guide that asks for bare facts.
+1. **Question**: state the question it answers, then answer it.
+2. **Root cause**: name the mechanism or reason behind the answer, traced back to the cause that would change the outcome if it changed.
+3. **Counterfactual**: say what would happen if a part were absent or different.
+
+In chat, give each move one or two sentences, and go longer when the owner asks for detail. These moves outrank any style guide that asks for bare facts.
 
 ## Decisions
 
-A decision point is a question, choice, suggestion, improvement, ambiguity, spec gap, or contradiction found in earlier work. Put every one to the owner through the interactive question tool, also when a skill asks in text, keeping the skill's meaning. A subagent has no such tool and returns them as open questions.
+A decision point is a question, a choice among options, a suggestion, an improvement, an ambiguity, a spec gap, or a contradiction found in earlier work. Bring every one to the owner through the interactive question tool, also when a skill asks in text. A subagent has no question tool: it returns its decision points as open questions.
 
-- One item per question, one round's questions in one call, split only when the tool caps the count.
-- Settle cheap facts first.
-- Put each option at its strongest and say what follows from it. For an option that is a test, give the smallest test that would decide, and its cost.
-- Recommend the option that gives each duty one home, list it first and mark it Recommended. The owner's words: "Centralize always. No sprawl, no duping, no splitting of duties, no halfway solutions".
-- With more options than the tool has slots, offer the strongest and name the rest in the question.
-- Make each question stand alone: open with the repo and ticket in plain words, keep the whole question in the question text, rephrase anything lifted from a spec, and explain a term or leave it out.
+Before asking:
+
+- Look up every fact that a file, a command or the docs can settle, and ask only what remains.
+- Recommend the option that gives each duty one home. The owner's words: "Centralize always. No sprawl, no duping, no splitting of duties, no halfway solutions".
+- If a test would decide, offer the smallest one as an option, with its cost.
+
+Writing the questions:
+
+- Put one decision in each question, and a round's questions in one call.
+- Open with the repo and ticket, then write so that someone who has seen neither the code nor the spec can answer from the question alone. Explain each term in plain words or leave it out.
+- In each option, give its strongest case and what happens if it is not chosen. Put the recommended one first, marked Recommended.
+- When the options outnumber the slots, offer the strongest and name the rest in the question.
 - When the owner answers with a question, answer it in chat, then ask again.
 
 ## Writing
@@ -65,8 +73,6 @@ Pick the level before starting, and between two take the higher. Levels bind the
 - **Small**: one module, document or config file, no High risk trait, reversible with git, and one named command or read proves it. Make it and run that check.
 - **Standard**: everything else. Build code test-first. For docs and config, name the check first. Then a fresh agent that did not write the work reviews what no script or test has proven, from a brief that lists what is proven. Fix or report every finding.
 - **High risk**: security (a local guard hook with saved tests is Standard), data migration, irreversible steps, public interfaces, or a new or changed contract between modules. Settle the decisions with the owner, record a spec, have a fresh agent critique it, build and review as Standard, then have a fresh agent verify every acceptance criterion. Run an irreversible step last, once the review and a dry run are clean: it needs no further go-ahead.
-
-When only the owner can start a command, name it and ask them to run it.
 
 ## Hand-offs
 
