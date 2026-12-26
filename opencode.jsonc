@@ -16,6 +16,10 @@
 		{ "action": "edit", "resource": ".claude/*", "effect": "deny" },
 		{ "action": "edit", "resource": "*/.claude/*", "effect": "deny" },
 	],
+	// The built-in explore agent starts from deny-all, which leaves out skills.
+	"agents": {
+		"explore": { "permissions": [{ "action": "skill", "resource": "*", "effect": "allow" }] },
+	},
 	"provider": {
 		"alibaba-token-plan": {},
 	},
@@ -49,8 +53,7 @@
 		},
 	],
 	"plugins": [
-    "@slkiser/opencode-quota",
-    "oh-my-opencode-slim"
+    "@slkiser/opencode-quota"
   ],
 	"compaction": {
 		"auto": true,
@@ -65,70 +68,28 @@
 		"servers": {
 			"apify": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"apify",
-					"--follow",
-				],
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "apify", "--follow"],
 			},
 			"brightdata": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"brightdata",
-					"--follow",
-				],
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "brightdata", "--follow"],
 			},
 			"exa": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"exa",
-					"--follow",
-				],
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "exa", "--follow"],
 			},
 			"firecrawl": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"firecrawl",
-					"--follow",
-				],
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "firecrawl", "--follow"],
 			},
 			"tavily": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"tavily",
-					"--follow",
-				],
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "tavily", "--follow"],
 			},
 
 			"zenrows": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"zenrows",
-					"--follow",
-				],
+				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "zenrows", "--follow"],
 			},
 			"codegraph": {
 				"type": "local",
@@ -138,14 +99,11 @@
 			"fibery": {
 				"type": "remote",
 				"url": "https://mcp.fibery.io/mcp",
-      },
-      "agent-skills": {
-        "type": "local",
-        "command": [
-          "bunx",
-          "@tech-leads-club/agent-skills-mcp"
-        ]
-      },
+			},
+			"agent-skills": {
+				"type": "local",
+				"command": ["bunx", "@tech-leads-club/agent-skills-mcp"],
+			},
 		},
 	},
 }
