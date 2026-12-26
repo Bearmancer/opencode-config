@@ -64,70 +64,34 @@
 		"servers": {
 			"apify": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"apify",
-					"--follow",
-				],
+				"command": ["python", "-I", "rotate.py", "run", "apify", "--follow"],
+				"cwd": "~/.agents/skills/mcp-key-rotation",
 			},
 			"brightdata": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"brightdata",
-					"--follow",
-				],
+				"command": ["python", "-I", "rotate.py", "run", "brightdata", "--follow"],
+				"cwd": "~/.agents/skills/mcp-key-rotation",
 			},
 			"exa": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"exa",
-					"--follow",
-				],
+				"command": ["python", "-I", "rotate.py", "run", "exa", "--follow"],
+				"cwd": "~/.agents/skills/mcp-key-rotation",
 			},
 			"firecrawl": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"firecrawl",
-					"--follow",
-				],
+				"command": ["python", "-I", "rotate.py", "run", "firecrawl", "--follow"],
+				"cwd": "~/.agents/skills/mcp-key-rotation",
 			},
 			"tavily": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"tavily",
-					"--follow",
-				],
+				"command": ["python", "-I", "rotate.py", "run", "tavily", "--follow"],
+				"cwd": "~/.agents/skills/mcp-key-rotation",
 			},
 
 			"zenrows": {
 				"type": "local",
-				"command": [
-					"C:\\Users\\Lance\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-					"-I",
-					"C:\\Users\\Lance\\.agents\\skills\\mcp-key-rotation\\rotate.py",
-					"run",
-					"zenrows",
-					"--follow",
-				],
+				"command": ["python", "-I", "rotate.py", "run", "zenrows", "--follow"],
+				"cwd": "~/.agents/skills/mcp-key-rotation",
 			},
 			"codegraph": {
 				"type": "local",

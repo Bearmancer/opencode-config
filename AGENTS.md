@@ -41,17 +41,16 @@ Fibery is the only home of issues, plans and specs, unless the project's own doc
 
 - Work lives in the space `Dev`: Repo, then Project, then Issue, with written records in `Dev/Document`. Match the Repo by `Dev/GitHub` against the git remote, else by name, and read repos and projects live.
 - Search before filing, and update the issue that fits. A Project is a topic inside its Repo, named after the topic: ask before creating one.
-- An issue's description is its plan and current position. Put progress and findings there, not in comments. Read the comments too, which can hold older answers.
-- A finished issue is Done. A duplicate, or one that no longer applies, is deleted. A rejected request gets the label `wontfix`, the reason in its description and the state Canceled.
+- An issue's description holds only what is current: its plan, position and findings, kept minimal. With every edit to an issue, add a short comment that says what changed. Read the comments too, which can hold older answers.
+- A finished issue is Done and stays. Delete an issue only when it no longer applies, is stale or duplicates another. A rejected request gets the label `wontfix`, the reason in its description and the state Canceled.
 - Before triaging a request, search the `wontfix` issues. On a match, add what is new and delete the repeat, or reopen and rewrite the match to reconsider it. A request already built is Done, without `wontfix`, and its description says where it lives.
-- When a Project has issues and every one is Done, Canceled or Duplicate, read with no row limit: move any rejection that still binds into the repo's docs, then delete the issues and the Project. Its documents survive that, so delete or relink each.
 - Record an approved plan or spec before the build starts, a spec as a `Dev/Document` of type Spec linked to its Project and issues. Once the work ships, move any decision that still binds into the repo's docs, then delete the spec. A plan copy that a tool leaves on disk is purged when the run that reads it ends.
 - Wayfinding: the map is an issue labelled `wayfinder:map`, its body in the description. Each child sets `Dev/Parent Issue` and a `wayfinder:<type>` label, and keeps its findings in its own description, not in a research branch. Next is the first Todo child by ascending `fibery/rank` with no open blocker: set it In Progress before anything else. A resolved child is Done and listed, as a link with a one-line gist, under the map's "Decisions so far". A dropped one is Canceled and listed under "Out of scope" with the reason.
 - Report every issue you touch by public id, and by url while it exists.
 
 ## Purge
 
-Everything is alive, done or retired. Keep the alive current, close the done, and delete the retired in the session that finds it, instead of archiving it or commenting it out. Retired means it no longer applies, is merged or duplicated, or is a stale output or file that nothing uses. Alive includes lockfiles, installed dependencies, secrets, entry points, owner reference docs, and Done issues in a Project with open work.
+Everything is alive, done or retired. Keep the alive current, close what is done, and delete the retired in the session that finds it, instead of archiving it or commenting it out. Retired means it no longer applies, is merged or duplicated, or is a stale output or file that nothing uses. Alive includes lockfiles, installed dependencies, secrets, entry points, owner reference docs, and finished issues.
 
 This covers the owner's repositories, machine and tracker: files, build outputs, branches, worktrees, stashes, issues, specs, config keys and lines in instruction files. Business records and user data follow Levels instead. In someone else's repository, purge only what you made. Where an edit is blocked, report the change.
 
