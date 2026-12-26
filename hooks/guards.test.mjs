@@ -18,12 +18,14 @@ for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete
 let bad = 0;
 let count = 0;
 
-// Registers a plugin on a stub context and returns "allow" or the block message for one call.
-async function load(plugin, directory = "C:/x") {
+// Registers a plugin on a stub context and returns "allow" or the block message for one call. listSkills stands for
+// OpenCode's list of the skills it has loaded.
+async function load(plugin, directory = "C:/x", listSkills = async () => []) {
   let hook;
   await plugin.setup({
     location: { directory },
     session: { get: async () => ({ location: { directory } }) },
+    skill: { list: async () => ({ location: { directory }, data: await listSkills() }) },
     tool: { hook: async (_name, fn) => (hook = fn) },
   });
   return async (tool, input) => {
@@ -353,6 +355,49 @@ if (!fake) {
   if (process.env.TIMINGS) console.log(Math.round(performance.now() - from) + " ms for three large commands");
   count++;
   if (performance.now() - from > 6000) { bad++; console.log("FAIL slow skill guard: " + Math.round(performance.now() - from) + " ms"); }
+
+  // the bearmancer plugin, wherever OpenCode put it: its folder is protected, and moves with an update
+  const plugin = (root) => {
+    fs.mkdirSync(path.join(fake, root, "skills/b"), { recursive: true });
+    fs.writeFileSync(path.join(fake, root, "package.json"), '{ "name": "bearmancer" }');
+    return { id: "b", path: path.join(fake, root, "skills/b/SKILL.md") };
+  };
+  // skills that are not the plugin's: a project's own, one from ~/.claude/skills, and one of OpenCode's, not on disk
+  fs.mkdirSync(path.join(fake, "proj/.opencode/skills/p"), { recursive: true });
+  fs.writeFileSync(path.join(fake, "proj/package.json"), '{ "name": "bearmancer" }');
+  const others = [
+    { id: "p", path: path.join(fake, "proj/.opencode/skills/p/SKILL.md") },
+    { id: "own", path: path.join(fake, ".claude/skills/own/SKILL.md") },
+    { id: "opencode", path: "skill://opencode/SKILL.md" },
+  ];
+  let loaded;
+  const guarded = await load(skillGuard, F + "/proj", async () => loaded);
+  const [first, second] = ["store/1/bearmancer", "other place/2"];
+  const places = [[first, plugin(first)], [second, plugin(second)]];
+  for (const [root, skill] of places) {
+    loaded = [...others, skill];
+    const other = root === first ? second : first;
+    const P = `${F}/${root}/skills`;
+    await check(guarded, "deny", "write", { path: `${P}/b/SKILL.md`, content: "x" }, "skill-edit-guard");
+    await check(guarded, "deny", "edit", { path: `../${root}/skills/b/scripts/new.py` }, "skill-edit-guard");
+    await check(guarded, "deny", "apply_patch", patch(`~/${root}/skills/c/SKILL.md`), "skill-edit-guard");
+    await check(guarded, "deny", ...shell(`rm "${P}/b/SKILL.md"`), "read-only");
+    await check(guarded, "deny", ...shell(`rm -rf "${F}/${root}"`), "read-only");
+    await check(guarded, "deny", ...shell("sed -i s/a/b/ SKILL.md", { workdir: `${P}/b` }), "read-only");
+    await check(guarded, "allow", ...shell(`cat "${P}/b/SKILL.md"`));
+    await check(guarded, "allow", "write", { path: `~/${other}/skills/b/SKILL.md`, content: "x" });
+    await check(guarded, "deny", "write", { path: `${S}/a/SKILL.md`, content: "x" }, "skill-edit-guard");
+    await check(guarded, "allow", "write", { path: ".opencode/skills/p/SKILL.md", content: "x" });
+    await check(guarded, "allow", "write", { path: "skills/n/SKILL.md", content: "x" });
+    await check(guarded, "allow", "write", { path: "~/.claude/skills/own/SKILL.md", content: "x" });
+  }
+
+  // OpenCode gives no list: only calls that mention skills are blocked
+  const unlisted = await load(skillGuard, F + "/proj", async () => { throw new Error("no list"); });
+  await check(unlisted, "deny", "write", { path: "../store/1/bearmancer/skills/b/SKILL.md" }, "could not check");
+  await check(unlisted, "deny", ...shell("rm ../store/1/bearmancer/skills/b/SKILL.md"), "could not check");
+  await check(unlisted, "allow", "write", { path: "ok.txt" });
+  await check(unlisted, "allow", ...shell("rm out.txt"));
 
   const inside = await load(skillGuard, S + "/a");
   await check(inside, "deny", "write", { path: "n", content: "x" });

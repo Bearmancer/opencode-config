@@ -53,7 +53,9 @@
 		},
 	],
 	"plugins": [
-    "@slkiser/opencode-quota"
+    "@slkiser/opencode-quota",
+    // Naming the branch makes OpenCode follow it; without it, the first version installed stays.
+    "github:Bearmancer/skills#main"
   ],
 	"compaction": {
 		"auto": true,

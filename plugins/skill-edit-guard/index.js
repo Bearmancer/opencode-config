@@ -1,5 +1,6 @@
-// Owner guard: ~/.agents/skills is read-only for OpenCode agents, by tool or by shell, also when reached
-// through the ~/.claude/skills links. Changes to installed skills go to the owner.
+// Owner guard: installed skills are read-only for OpenCode agents, by tool or by shell. They are ~/.agents/skills,
+// also when reached through the ~/.claude/skills links, and the folder from which OpenCode loaded the skills of the
+// bearmancer plugin, which it asks OpenCode for at every call because an update moves it.
 // OpenCode loads this file from the plugins folder. The shell parser is ~/.claude/hooks/shell-statements.mjs.
 //
 // KNOWN LIMITS (it prevents accidents, it is not a security boundary):
@@ -9,6 +10,7 @@
 //  - removing ~/.claude/skills as a whole, links and all.
 //  - relative paths after OpenCode's cd tool (its experimental "machines" feature): OpenCode leaves that folder
 //    out of the session it shows a plugin.
+//  - the folders of earlier plugin versions, which OpenCode no longer loads.
 
 import fs from "node:fs";
 import { homedir } from "node:os";
@@ -45,8 +47,11 @@ const GIT_READS = {
 };
 const GIT_VALUED = /^(?:-b|-o|-c|-j|-u|--branch|--depth|--origin|--config|--jobs|--reference|--template|--upload-pack|--filter|--initial-branch|--shallow-since|--shallow-exclude|--server-option|--object-format)$/;
 
+// the name in the plugin's package.json
+const PLUGIN = "bearmancer";
+
 const MESSAGE =
-  "skill-edit-guard: ~/.agents/skills is read-only material. Do not edit it directly. Hand the owner the exact file paths, line numbers and replacements (or a patch), then re-read the file after the owner says it is applied; continue only if the change is on disk.";
+  "skill-edit-guard: installed skills are read-only material. Do not edit them directly. A correction to a skill of the bearmancer plugin is a pull request to Bearmancer/skills. For any other skill, hand the owner the exact file paths, line numbers and replacements (or a patch), then re-read the file after the owner says it is applied; continue only if the change is on disk.";
 
 const slashed = (p) => p.replace(/\\/g, "/").toLowerCase().replace(/\/+$/, "");
 
@@ -60,8 +65,21 @@ function real(p) {
   }
 }
 
+// the folders that hold the plugin's skills, each in <folder>/<id>/SKILL.md beside the plugin's package.json
+async function pluginFolders(ctx) {
+  const { data } = await ctx.skill.list();
+  const folders = new Set(data.map((skill) => path.dirname(path.dirname(skill.path))));
+  return [...folders].filter((folder) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(folder, "../package.json"), "utf8")).name === PLUGIN;
+    } catch {
+      return false;
+    }
+  });
+}
+
 // built once per tool call, so each path is looked up on disk only once
-function skillsTree(home) {
+function skillsTree(home, folders) {
   const resolveIn = (base, p) =>
     path.resolve(
       base,
@@ -77,7 +95,7 @@ function skillsTree(home) {
     if (!known.has(p)) known.set(p, p.length < 1000 ? [slashed(p), slashed(real(p))] : [slashed(p)]);
     return known.get(p);
   };
-  const roots = forms(path.join(home, ".agents", "skills"));
+  const roots = [path.join(home, ".agents", "skills"), ...folders].flatMap(forms);
   const test = (p, match) => forms(p).some((f) => roots.some((r) => match(f, r)));
   const inside = (p) => test(p, (f, r) => f === r || f.startsWith(r + "/"));
   const holds = (p) => test(p, (f, r) => r.startsWith(f + "/"));
@@ -225,6 +243,12 @@ function writes(statements, start, tree) {
   return false;
 }
 
+// fails closed only for a call that mentions skills
+function refuseUnchecked(error, text) {
+  if (!/\.agents|skills/i.test(text)) return;
+  throw new Error(`skill-edit-guard could not check this call (${error.message}) and it mentions the skills folder, so it is blocked.`);
+}
+
 export default {
   id: "skill-edit-guard",
   async setup(ctx) {
@@ -245,12 +269,18 @@ export default {
       const input = event.input || {};
       const session = await ctx.session.get({ sessionID: event.sessionID }).catch(() => null);
       const directory = session?.location?.directory ?? ctx.location.directory;
-      const tree = skillsTree(home);
+      let unlisted;
+      const folders = await pluginFolders(ctx).catch((error) => {
+        unlisted = error;
+        return [];
+      });
+      const tree = skillsTree(home, folders);
 
       if (!shell) {
         const patched = String(input.patchText ?? "").matchAll(/^\s*\*\*\* (?:(?:Add|Update|Delete) File|Move to): *(.+?)\s*$/gm);
         const targets = [input.path, ...[...patched].map((m) => m[1])].filter(Boolean);
         if (targets.some((t) => tree.inside(tree.resolveIn(directory, t)))) throw new Error(MESSAGE);
+        if (unlisted) refuseUnchecked(unlisted, targets.join(" ") + " " + directory);
         return;
       }
 
@@ -261,10 +291,10 @@ export default {
         // read in both shell dialects: either one finding a write blocks
         found = [false, true].some((ps) => writes(statements(command, ps), start, tree));
       } catch (error) {
-        if (!/\.agents|skills/i.test(command + " " + start)) return;
-        throw new Error(`skill-edit-guard could not check this command (${error.message}) and it mentions the skills folder, so it is blocked.`);
+        return refuseUnchecked(error, command + " " + start);
       }
       if (found) throw new Error(MESSAGE);
+      if (unlisted) refuseUnchecked(unlisted, command + " " + start);
     });
   },
 };
