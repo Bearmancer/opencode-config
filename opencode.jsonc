@@ -100,10 +100,6 @@
 				"type": "remote",
 				"url": "https://mcp.fibery.io/mcp",
 			},
-			"agent-skills": {
-				"type": "local",
-				"command": ["bunx", "@tech-leads-club/agent-skills-mcp"],
-			},
 		},
 	},
 }
