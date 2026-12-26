@@ -1,10 +1,11 @@
-// Cases for the guard plugins. hooks/pre-commit runs them; by hand: node hooks/guards.test.mjs
+// Cases for the guard plugins. hooks/pre-commit runs them; by hand: bun hooks/guards.test.mjs
 // Every command and path is only a string handed to a hook; nothing here runs one.
 // hooks/ is not a folder OpenCode loads plugins from.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import prGuard from "../plugins/pr-guard/index.js";
 import repoBan from "../plugins/gh-repo-ban/index.js";
 import secretGuard from "../plugins/secret-guard/index.js";
@@ -46,94 +47,104 @@ async function check(call, want, tool, input, needle) {
 
 const shell = (command, extra) => ["shell", { command, ...extra }];
 
-// ---------- gh-repo-ban ----------
-{
-  const call = await load(repoBan);
-  await check(call, "deny", ...shell("gh repo delete o/r"), "gh-repo-ban");
-  await check(call, "deny", "bash", { command: "gh api -X DELETE repos/o/r" });
-  await check(call, "deny", ...shell("gh api `\n -X DELETE repos/o/r"));
-  await check(call, "deny", ...shell("gh api \\\n -X DELETE repos/o/r"));
-  await check(call, "allow", ...shell("gh repo view o/r"));
-  await check(call, "allow", "read", { path: "gh repo delete" });
-}
+// Bun reads the home folder once, at startup, so the fake-home cases run in a child that starts with one.
+const fake = process.env.GUARDS_FAKE_HOME;
 
-// ---------- secret-guard adapter ----------
-{
-  delete process.env.SHELL;
-  const home = os.homedir().replace(/\\/g, "/");
-  const call = await load(secretGuard);
-  await check(call, "deny", ...shell("gci env:"), "do not print secret values");
-  await check(call, "deny", ...shell("Get-Content ~/.secrets/guard-test-none.env"));
-  await check(call, "deny", "read", { path: "~/.secrets/guard-test-none.env" });
-  await check(call, "deny", "grep", { pattern: "x", path: "~/.secrets" });
-  await check(call, "allow", "grep", { pattern: "x", path: "C:/x" });
-  await check(call, "allow", "read", { path: "notes.txt" });
-  await check(call, "allow", ...shell("git status"));
-  await check(call, "allow", "write", { path: "~/.secrets/a", content: "x" });
-  // PowerShell locals are not env vars; in Bash the same name is one
-  await check(call, "allow", ...shell("echo $token"));
-  process.env.SHELL = "C:\\Program Files\\Git\\usr\\bin\\bash.exe";
-  await check(call, "deny", ...shell("echo $GITHUB_TOKEN"));
-  delete process.env.SHELL;
-  // grep with no path searches the session directory: home is an ancestor of the secrets dir
-  const atHome = await load(secretGuard, home);
-  await check(atHome, "deny", "grep", { pattern: "x" });
-  await check(atHome, "deny", "read", { path: ".secrets/guard-test-none.env" });
-  const project = await load(secretGuard, home + "/proj");
-  await check(project, "deny", "read", { path: "../.secrets/guard-test-none.env" });
-  await check(call, "deny", ...shell("cat .secrets/guard-test-none.env", { workdir: "sub" }));
-  // OpenCode's own paths may carry a local: prefix
-  await check(call, "deny", "read", { path: "local:~/.secrets/guard-test-none.env" });
-  await check(call, "deny", "grep", { pattern: "x", path: "local:~/.secrets" });
-  // decide() throwing: fail closed only for calls that mention the secrets dir or the environment
-  await check(call, "deny", "shell", { command: ["env"] }, "could not check");
-  await check(call, "allow", "shell", { command: [1] });
-}
+if (!fake) {
+  // ---------- gh-repo-ban ----------
+  {
+    const call = await load(repoBan);
+    await check(call, "deny", ...shell("gh repo delete o/r"), "gh-repo-ban");
+    await check(call, "deny", "bash", { command: "gh api -X DELETE repos/o/r" });
+    await check(call, "deny", ...shell("gh api `\n -X DELETE repos/o/r"));
+    await check(call, "deny", ...shell("gh api \\\n -X DELETE repos/o/r"));
+    await check(call, "allow", ...shell("gh repo view o/r"));
+    await check(call, "allow", "read", { path: "gh repo delete" });
+  }
 
-// ---------- pr-guard adapter, on a throwaway repo; the rule has its own cases in ~/.claude/hooks ----------
-{
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guards-pr-"));
-  try {
-    const git = (...args) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.hooksPath=", ...args], { stdio: "pipe" });
-    git("init", "-q", "-b", "main");
-    git("commit", "-q", "--allow-empty", "-m", "init");
-    git("update-ref", "refs/remotes/origin/main", "HEAD");
-    const D = dir.replace(/\\/g, "/");
-    const on = await load(prGuard, dir);
-    const off = await load(prGuard, os.tmpdir());
-    const patch = { patchText: "*** Begin Patch\n*** Update File: a.txt\n*** End Patch" };
-    await check(on, "deny", "write", { path: "a.txt", content: "x" }, "pull request");
-    await check(on, "deny", "edit", { path: "local:" + D + "/a.txt" }, "pull request");
-    await check(on, "deny", "apply_patch", patch, "pull request");
-    await check(on, "deny", "ast_grep_replace", { paths: ["src"], dryRun: false }, "pull request");
-    await check(on, "allow", "ast_grep_replace", { paths: ["src"] });
-    await check(on, "deny", ...shell("git commit -m x"), "pull request");
-    await check(on, "deny", "bash", { command: "echo x > a.txt" }, "pull request");
-    await check(off, "deny", ...shell("git commit -m x", { workdir: D }), "pull request");
-    await check(off, "allow", ...shell("git commit -m x"));
-    // Git Bash's spelling of a folder, and commands read in the shell that runs them
-    await check(off, "deny", ...shell("git commit -m x", { workdir: D.replace(/^([a-z]):/i, "/$1") }), "pull request");
-    await check(on, "allow", ...shell("cd " + os.tmpdir() + "; git commit -m x"));
-    process.env.SHELL = "C:\\Program Files\\Git\\usr\\bin\\bash.exe";
-    await check(on, "allow", ...shell('gh pr create --body "say \\"a > b\\" now"'));
-    await check(on, "deny", ...shell("git commit -m x"), "pull request");
+  // ---------- secret-guard adapter ----------
+  {
     delete process.env.SHELL;
-    await check(on, "allow", "read", { path: "a.txt" });
-    git("switch", "-q", "-c", "feat");
-    await check(on, "allow", "write", { path: "a.txt", content: "x" });
-    await check(on, "allow", ...shell("git commit -m x"));
-    await check(on, "deny", ...shell("git push origin HEAD:main"), "pull request");
+    const home = os.homedir().replace(/\\/g, "/");
+    const call = await load(secretGuard);
+    await check(call, "deny", ...shell("gci env:"), "do not print secret values");
+    await check(call, "deny", ...shell("Get-Content ~/.secrets/guard-test-none.env"));
+    await check(call, "deny", "read", { path: "~/.secrets/guard-test-none.env" });
+    await check(call, "deny", "grep", { pattern: "x", path: "~/.secrets" });
+    await check(call, "allow", "grep", { pattern: "x", path: "C:/x" });
+    await check(call, "allow", "read", { path: "notes.txt" });
+    await check(call, "allow", ...shell("git status"));
+    await check(call, "allow", "write", { path: "~/.secrets/a", content: "x" });
+    // PowerShell locals are not env vars; in Bash the same name is one
+    await check(call, "allow", ...shell("echo $token"));
+    process.env.SHELL = "C:\\Program Files\\Git\\usr\\bin\\bash.exe";
+    await check(call, "deny", ...shell("echo $GITHUB_TOKEN"));
+    delete process.env.SHELL;
+    // grep with no path searches the session directory: home is an ancestor of the secrets dir
+    const atHome = await load(secretGuard, home);
+    await check(atHome, "deny", "grep", { pattern: "x" });
+    await check(atHome, "deny", "read", { path: ".secrets/guard-test-none.env" });
+    const project = await load(secretGuard, home + "/proj");
+    await check(project, "deny", "read", { path: "../.secrets/guard-test-none.env" });
+    await check(call, "deny", ...shell("cat .secrets/guard-test-none.env", { workdir: "sub" }));
+    // OpenCode's own paths may carry a local: prefix
+    await check(call, "deny", "read", { path: "local:~/.secrets/guard-test-none.env" });
+    await check(call, "deny", "grep", { pattern: "x", path: "local:~/.secrets" });
+    // decide() throwing: fail closed only for calls that mention the secrets dir or the environment
+    await check(call, "deny", "shell", { command: ["env"] }, "could not check");
+    await check(call, "allow", "shell", { command: [1] });
+  }
+
+  // ---------- pr-guard adapter, on a throwaway repo; the rule has its own cases in ~/.claude/hooks ----------
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guards-pr-"));
+    try {
+      const git = (...args) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.hooksPath=", ...args], { stdio: "pipe" });
+      git("init", "-q", "-b", "main");
+      git("commit", "-q", "--allow-empty", "-m", "init");
+      git("update-ref", "refs/remotes/origin/main", "HEAD");
+      const D = dir.replace(/\\/g, "/");
+      const on = await load(prGuard, dir);
+      const off = await load(prGuard, os.tmpdir());
+      const patch = { patchText: "*** Begin Patch\n*** Update File: a.txt\n*** End Patch" };
+      await check(on, "deny", "write", { path: "a.txt", content: "x" }, "pull request");
+      await check(on, "deny", "edit", { path: "local:" + D + "/a.txt" }, "pull request");
+      await check(on, "deny", "apply_patch", patch, "pull request");
+      await check(on, "deny", "ast_grep_replace", { paths: ["src"], dryRun: false }, "pull request");
+      await check(on, "allow", "ast_grep_replace", { paths: ["src"] });
+      await check(on, "deny", ...shell("git commit -m x"), "pull request");
+      await check(on, "deny", "bash", { command: "echo x > a.txt" }, "pull request");
+      await check(off, "deny", ...shell("git commit -m x", { workdir: D }), "pull request");
+      await check(off, "allow", ...shell("git commit -m x"));
+      // Git Bash's spelling of a folder, and commands read in the shell that runs them
+      await check(off, "deny", ...shell("git commit -m x", { workdir: D.replace(/^([a-z]):/i, "/$1") }), "pull request");
+      await check(on, "allow", ...shell("cd " + os.tmpdir() + "; git commit -m x"));
+      process.env.SHELL = "C:\\Program Files\\Git\\usr\\bin\\bash.exe";
+      await check(on, "allow", ...shell('gh pr create --body "say \\"a > b\\" now"'));
+      await check(on, "deny", ...shell("git commit -m x"), "pull request");
+      delete process.env.SHELL;
+      await check(on, "allow", "read", { path: "a.txt" });
+      git("switch", "-q", "-c", "feat");
+      await check(on, "allow", "write", { path: "a.txt", content: "x" });
+      await check(on, "allow", ...shell("git commit -m x"));
+      await check(on, "deny", ...shell("git push origin HEAD:main"), "pull request");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guards-"));
+  try {
+    const env = { ...process.env, HOME: dir, USERPROFILE: dir, GUARDS_FAKE_HOME: dir, GUARDS_REAL_HOME: process.env.USERPROFILE };
+    if (spawnSync(process.execPath, [fileURLToPath(import.meta.url)], { env, stdio: "inherit" }).status !== 0) bad++;
   } finally {
+    // remove the junction first so the recursive delete never follows it
+    try { fs.rmdirSync(path.join(dir, ".claude/skills/a")); } catch {}
     fs.rmSync(dir, { recursive: true, force: true });
   }
-}
-
-// ---------- secret-guard adapter and skill guard under a fake home ----------
-const fake = fs.mkdtempSync(path.join(os.tmpdir(), "guards-"));
-const saved = { HOME: process.env.HOME, USERPROFILE: process.env.USERPROFILE };
-try {
-  const realParser = new URL(`file:///${saved.USERPROFILE.replace(/\\/g, "/")}/.claude/hooks/shell-statements.mjs`);
-  process.env.HOME = process.env.USERPROFILE = fake;
+} else {
+  // secret-guard adapter and skill guard under a fake home
+  const realParser = new URL(`file:///${process.env.GUARDS_REAL_HOME.replace(/\\/g, "/")}/.claude/hooks/shell-statements.mjs`);
   const F = fake.replace(/\\/g, "/");
 
   // the guard file is missing here
@@ -362,13 +373,7 @@ try {
   await check(inside, "deny", "write", { path: "n", content: "x" });
   await check(inside, "deny", ...shell("rm SKILL.md"));
   await check(inside, "allow", ...shell("cat SKILL.md"));
-} finally {
-  Object.assign(process.env, saved);
-  if (saved.HOME === undefined) delete process.env.HOME;
-  // remove the junction first so the recursive delete never follows it
-  try { fs.rmdirSync(path.join(fake, ".claude/skills/a")); } catch {}
-  fs.rmSync(fake, { recursive: true, force: true });
 }
 
-console.log(`guards: ${count} cases, ${bad} failures`);
+console.log(`guards${fake ? " (fake home)" : ""}: ${count} cases, ${bad} failures`);
 process.exit(bad ? 1 : 0);
