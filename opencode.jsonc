@@ -52,6 +52,9 @@
 			"effect": "deny",
 		},
 	],
+	// The Bearmancer skills, from a clone of Bearmancer/skills that stays in one place. A skill there
+	// wins over a copy of the same name elsewhere.
+	"skills": ["~/.bearmancer-skills/skills"],
 	"plugins": [
     "@slkiser/opencode-quota"
   ],
