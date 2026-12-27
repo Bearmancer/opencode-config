@@ -8,7 +8,9 @@
 		"listIndentKind": "pythonMarkdown"
 	},
 	"toml": {},
-	"yaml": {},
+	"yaml": {
+		"dashSpacing": "indent"
+	},
 	"pwsh": {},
 	"malva": {},
 	"markup": {},
@@ -62,7 +64,6 @@
 		"**/*.bash"
 	],
 	"excludes": [
-		"**/*-lock.json",
 		"**/node_modules"
 	],
 	"plugins": [
