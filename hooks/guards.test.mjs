@@ -4,9 +4,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import prGuard from "../plugins/pr-guard/index.js";
 import repoBan from "../plugins/gh-repo-ban/index.js";
 import secretGuard from "../plugins/secret-guard/index.js";
 import skillGuard from "../plugins/skill-edit-guard/index.js";
@@ -95,42 +94,6 @@ if (!fake) {
     await check(call, "allow", "shell", { command: [1] });
   }
 
-  // ---------- pr-guard adapter, on a throwaway repo; the rule has its own cases in ~/.claude/hooks ----------
-  {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guards-pr-"));
-    try {
-      const git = (...args) => execFileSync("git", ["-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.hooksPath=", ...args], { stdio: "pipe" });
-      git("init", "-q", "-b", "main");
-      git("commit", "-q", "--allow-empty", "-m", "init");
-      git("update-ref", "refs/remotes/origin/main", "HEAD");
-      const D = dir.replace(/\\/g, "/");
-      const on = await load(prGuard, dir);
-      const off = await load(prGuard, os.tmpdir());
-      const patch = { patchText: "*** Begin Patch\n*** Update File: a.txt\n*** End Patch" };
-      await check(on, "deny", "write", { path: "a.txt", content: "x" }, "pull request");
-      await check(on, "deny", "edit", { path: "local:" + D + "/a.txt" }, "pull request");
-      await check(on, "deny", "apply_patch", patch, "pull request");
-      await check(on, "deny", ...shell("git commit -m x"), "pull request");
-      await check(on, "deny", "bash", { command: "echo x > a.txt" }, "pull request");
-      await check(off, "deny", ...shell("git commit -m x", { workdir: D }), "pull request");
-      await check(off, "allow", ...shell("git commit -m x"));
-      // Git Bash's spelling of a folder, and commands read in the shell that runs them
-      await check(off, "deny", ...shell("git commit -m x", { workdir: D.replace(/^([a-z]):/i, "/$1") }), "pull request");
-      await check(on, "allow", ...shell("cd " + os.tmpdir() + "; git commit -m x"));
-      process.env.SHELL = "C:\\Program Files\\Git\\usr\\bin\\bash.exe";
-      await check(on, "allow", ...shell('gh pr create --body "say \\"a > b\\" now"'));
-      await check(on, "deny", ...shell("git commit -m x"), "pull request");
-      delete process.env.SHELL;
-      await check(on, "allow", "read", { path: "a.txt" });
-      git("switch", "-q", "-c", "feat");
-      await check(on, "allow", "write", { path: "a.txt", content: "x" });
-      await check(on, "allow", ...shell("git commit -m x"));
-      await check(on, "deny", ...shell("git push origin HEAD:main"), "pull request");
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  }
-
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guards-"));
   try {
     const env = { ...process.env, HOME: dir, USERPROFILE: dir, GUARDS_FAKE_HOME: dir, GUARDS_REAL_HOME: process.env.USERPROFILE };
@@ -156,11 +119,6 @@ if (!fake) {
   const unruled = await load(repoBan);
   await check(unruled, "deny", ...shell("gh repo delete o/r"), "could not run");
   await check(unruled, "allow", ...shell("git status"));
-
-  const unguarded = await load(prGuard);
-  await check(unguarded, "deny", "write", { path: "a.txt" }, "could not check");
-  await check(unguarded, "deny", ...shell("git commit -m x"), "could not check");
-  await check(unguarded, "allow", ...shell("ls"));
 
   const noParser = await load(skillGuard);
   await check(noParser, "deny", ...shell("rm ~/.agents/skills/a/SKILL.md"), "could not check");
