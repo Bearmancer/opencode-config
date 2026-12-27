@@ -1,72 +1,72 @@
 {
-  "$schema": "https://opencode.ai/v2/cli.json",
-  "animations": true,
-  "keybinds": {
-    "session.page.up": "pageup,ctrl+alt+b,kppageup,ctrl+up,alt+up",
-    "session.page.down": "pagedown,ctrl+alt+f,kppagedown,ctrl+down,alt+down",
-    "session.tab.next": "ctrl+tab,alt+right",
-    "session.tab.previous": "ctrl+shift+tab,alt+left",
-    "diff.next_file": "n,alt+right",
-    "diff.previous_file": "p,alt+left",
-    "input.word.forward": "alt+f,ctrl+right",
-    "input.word.backward": "alt+b,ctrl+left",
-    "session.tab.select.1": "alt+1,<leader>1,ctrl+1",
-    "session.tab.select.2": "alt+2,<leader>2,ctrl+2",
-    "session.tab.select.3": "alt+3,<leader>3,ctrl+3",
-    "session.tab.select.4": "alt+4,<leader>4,ctrl+4",
-    "session.tab.select.5": "alt+5,<leader>5,ctrl+5",
-    "session.tab.select.6": "alt+6,<leader>6,ctrl+6",
-    "session.tab.select.7": "alt+7,<leader>7,ctrl+7",
-    "session.tab.select.8": "alt+8,<leader>8,ctrl+8",
-    "session.tab.select.9": "alt+9,<leader>9,ctrl+9",
-    "session.tab.select.10": "alt+0,<leader>0,ctrl+0"
-  },
-  "session": {
-    "sidebar": "auto",
-    "scrollbar": true,
-    "thinking": "hide",
-    "markdown": "rendered",
-    "grouping": "auto",
-    "verbosity": "low",
-    "image_preview": true,
-    "new_location": "launch",
-    "permissions": "prompt",
-    "submit_scroll": "bottom"
-  },
-  "tabs": {
-    "mode": "auto",
-    "scope": "global",
-    "layout": "horizontal",
-    "indicators": "status"
-  },
-  "diffs": {
-    "view": "auto",
-    "wrap": "word",
-    "tree": true,
-    "single": true
-  },
-  "debug": {
-    "devtools": true
-  },
-  "experimental": {
-    "client-mcp": true,
-    "session-find": false,
-    "compaction_fold": true,
-    "terminal-results": true,
-    "rich_media": true
-  },
-  "prompt": {
-    "editor": true
-  },
-  "highlights": true,
-  "terminal": {
-    "copy": "manual"
-  },
-  "theme": {
-    "mode": "system",
-    "name": "opencode-classic"
-  },
-  "attention": {
-    "notifications": false
-  }
+	"$schema": "https://opencode.ai/v2/cli.json",
+	"animations": true,
+	"keybinds": {
+		"session.page.up": "pageup,ctrl+alt+b,kppageup,ctrl+up,alt+up",
+		"session.page.down": "pagedown,ctrl+alt+f,kppagedown,ctrl+down,alt+down",
+		"session.tab.next": "ctrl+tab,alt+right",
+		"session.tab.previous": "ctrl+shift+tab,alt+left",
+		"diff.next_file": "n,alt+right",
+		"diff.previous_file": "p,alt+left",
+		"input.word.forward": "alt+f,ctrl+right",
+		"input.word.backward": "alt+b,ctrl+left",
+		"session.tab.select.1": "alt+1,<leader>1,ctrl+1",
+		"session.tab.select.2": "alt+2,<leader>2,ctrl+2",
+		"session.tab.select.3": "alt+3,<leader>3,ctrl+3",
+		"session.tab.select.4": "alt+4,<leader>4,ctrl+4",
+		"session.tab.select.5": "alt+5,<leader>5,ctrl+5",
+		"session.tab.select.6": "alt+6,<leader>6,ctrl+6",
+		"session.tab.select.7": "alt+7,<leader>7,ctrl+7",
+		"session.tab.select.8": "alt+8,<leader>8,ctrl+8",
+		"session.tab.select.9": "alt+9,<leader>9,ctrl+9",
+		"session.tab.select.10": "alt+0,<leader>0,ctrl+0"
+	},
+	"session": {
+		"sidebar": "auto",
+		"scrollbar": true,
+		"thinking": "hide",
+		"markdown": "rendered",
+		"grouping": "auto",
+		"verbosity": "low",
+		"image_preview": true,
+		"new_location": "launch",
+		"permissions": "prompt",
+		"submit_scroll": "bottom"
+	},
+	"tabs": {
+		"mode": "auto",
+		"scope": "global",
+		"layout": "horizontal",
+		"indicators": "status"
+	},
+	"diffs": {
+		"view": "auto",
+		"wrap": "word",
+		"tree": true,
+		"single": true
+	},
+	"debug": {
+		"devtools": true
+	},
+	"experimental": {
+		"client-mcp": true,
+		"session-find": false,
+		"compaction_fold": true,
+		"terminal-results": true,
+		"rich_media": true
+	},
+	"prompt": {
+		"editor": true
+	},
+	"highlights": true,
+	"terminal": {
+		"copy": "manual"
+	},
+	"theme": {
+		"mode": "system",
+		"name": "opencode-classic"
+	},
+	"attention": {
+		"notifications": false
+	}
 }

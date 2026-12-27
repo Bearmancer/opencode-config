@@ -15,6 +15,11 @@
 		{ "action": "edit", "resource": "*/CLAUDE.md", "effect": "deny" },
 		{ "action": "edit", "resource": ".claude/*", "effect": "deny" },
 		{ "action": "edit", "resource": "*/.claude/*", "effect": "deny" },
+		{ "action": "shell", "resource": "gh repo create *", "effect": "deny" },
+		{ "action": "shell", "resource": "gh repo new *", "effect": "deny" },
+		{ "action": "shell", "resource": "gh repo delete *", "effect": "deny" },
+		{ "action": "edit", "resource": "*.agents/skills/*", "effect": "deny" },
+		{ "action": "edit", "resource": "*.bearmancer-skills/*", "effect": "deny" },
 	],
 	// The built-in explore agent starts from deny-all, which leaves out skills.
 	"agents": {
@@ -56,8 +61,8 @@
 	// wins over a copy of the same name elsewhere.
 	"skills": ["~/.bearmancer-skills/skills"],
 	"plugins": [
-    "@slkiser/opencode-quota"
-  ],
+		"@slkiser/opencode-quota"
+	],
 	"compaction": {
 		"auto": true,
 		"prune": false,
@@ -71,28 +76,70 @@
 		"servers": {
 			"apify": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "apify", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"apify",
+					"--follow"
+				],
 			},
 			"brightdata": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "brightdata", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"brightdata",
+					"--follow"
+				],
 			},
 			"exa": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "exa", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"exa",
+					"--follow"
+				],
 			},
 			"firecrawl": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "firecrawl", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"firecrawl",
+					"--follow"
+				],
 			},
 			"tavily": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "tavily", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"tavily",
+					"--follow"
+				],
 			},
 
 			"zenrows": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "zenrows", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"zenrows",
+					"--follow"
+				],
 			},
 			"codegraph": {
 				"type": "local",

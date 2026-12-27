@@ -1,8 +1,8 @@
 {
-  "name": "auto-worktree",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@opencode/plugin": "latest"
-  }
+	"name": "auto-worktree",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@opencode/plugin": "latest"
+	}
 }
