@@ -1,12 +1,12 @@
 import { Plugin } from "@opencode/plugin";
 
-const MAX = 2; // per chat
+const MAX = 2;
 
 export default Plugin.define({
 	id: "subagent-cap",
 	async setup(ctx: any) {
-		const running = new Map<string, string>(); // subagent -> its chat
-		let starting: { chat: string; at: number }[] = []; // allowed, not started yet
+		const running = new Map<string, string>();
+		let starting: { chat: string; at: number }[] = [];
 
 		const chatOf = async (id: string) => {
 			for (let s; (s = await ctx.session.get({ sessionID: id })).parentID;) id = s.parentID;

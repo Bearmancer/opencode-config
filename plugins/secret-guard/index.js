@@ -1,21 +1,13 @@
-// Key guard: OpenCode adapter for Claude Code's secret guard, so both apps follow one rule set.
-// The rules and their known limits live in ~/.claude/hooks/secret-guard.mjs.
-// OpenCode loads this file from the plugins folder.
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// what the original's fail-closed branch looks for
 const RISKY = /\.secrets|\benv\b|environ|printenv|\$env:|process\.env/i;
 
-// OpenCode's shell tool runs $SHELL when it is set and PowerShell otherwise (opencode.jsonc sets no shell).
 const shellTool = () => (/(^|[\\/])(bash|sh|zsh|dash)(\.exe)?$/i.test(process.env.SHELL || "") ? "Bash" : "PowerShell");
 
-// OpenCode's name for a path on this PC is local:, which the guard does not know
 const plain = (p) => p?.replace(/^local:/i, "");
 
-// OpenCode tool and input names to Claude's. OpenCode's grep prints matching lines, hence "content".
-// The guard judges a shell command by its text, so a shell call's workdir is not passed on.
 function claudeCall(tool, input, cwd) {
 	if (tool === "read") return { tool_name: "Read", tool_input: { file_path: plain(input.path) }, cwd };
 	if (tool === "grep") {

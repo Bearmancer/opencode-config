@@ -1,12 +1,9 @@
-# Track only the files named here; everything else stays out.
 /*
 !/.gitignore
 !/AGENTS.md
 !/opencode.jsonc
 !/cli.json
-!/tui-preferences.jsonc
 !/plugins/
-!/hooks/
 node_modules/
 !/.editorconfig
 !/.github/
