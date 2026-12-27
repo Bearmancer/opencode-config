@@ -69,3 +69,15 @@ Issues, plans and specs live in the tracker, unless the project names another. S
 ## Cleanup
 
 Delete what nothing uses in the session that finds it. Your own temporary files always go. Delete anything else when a search shows no use and git, a command or the trash can restore it, and otherwise name it.
+
+## Code these rules rely on
+
+Lines to expect when building this setup again.
+
+| Part                               | Enforces                          | Lines, about |
+| ---------------------------------- | --------------------------------- | ------------ |
+| Claude Code secret guard           | secret values stay out of chat    | 130          |
+| OpenCode secret guard adapter      | the same guard in OpenCode        | 45           |
+| Claude Code edit guard             | no edit on a protected branch     | 10           |
+| OpenCode auto-worktree             | one copy of the project per chat  | 55           |
+| Settings and permissions, together | allow and deny lists, keybindings | 260          |

@@ -6,5 +6,4 @@
 !/plugins/
 node_modules/
 !/.editorconfig
-!/.github/
 !/dprint.json

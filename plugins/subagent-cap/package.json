@@ -1,8 +1,0 @@
-{
-	"name": "subagent-cap",
-	"version": "1.0.0",
-	"type": "module",
-	"dependencies": {
-		"@opencode/plugin": "latest"
-	}
-}
