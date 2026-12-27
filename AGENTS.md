@@ -1,5 +1,33 @@
 # Owner rules
 
+Change a value in a table. The rules below read it from there.
+
+## Values
+
+| Setting                         | Value               |
+| ------------------------------- | ------------------- |
+| JavaScript packages and scripts | bun                 |
+| Python packages and scripts     | uv                  |
+| Tracker                         | Fibery, space `Dev` |
+| Protected branches              | main, master        |
+| Secrets folder                  | `~/.secrets`        |
+| Files never read                | `.env`, `.env.*`    |
+| Subagents at once, Claude Code  | 3                   |
+| Subagents at once, OpenCode     | 2                   |
+| Indent                          | tab, 4 wide         |
+| Indent in JSON                  | tab, 2 wide         |
+
+## Subagent models, Claude Code
+
+| Work                                                  | Agent type      | Model  | Effort |
+| ----------------------------------------------------- | --------------- | ------ | ------ |
+| Lookup, search, summaries                             | Explore         | haiku  | xhigh  |
+| Docs edits, commands, mechanical fixes                | general-purpose | haiku  | xhigh  |
+| Code within one module, visual design                 | general-purpose | sonnet | medium |
+| Cross-module code, debugging, security, verification  | general-purpose | sonnet | high   |
+| Code review, simplification, requirements             | general-purpose | opus   | medium |
+| Planning, architecture                                | Plan            | opus   | high   |
+
 ## Lazy
 
 Do the smallest thing that fully works.
@@ -7,12 +35,18 @@ Do the smallest thing that fully works.
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
 - Prove a change by running it once and reading the output. That run is the whole check: leave no test behind.
 - Let names carry the meaning. Code and config hold no comments, and comments go from the lines you edit.
-- Work alone. Use a subagent when the owner asks or a search would flood your context, on the cheapest model that can do it.
+- Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table.
 - Start building. Write a plan, spec or review when the owner asks for one.
+
+## Safety
+
+- Work on a branch and open a pull request: protected branches take no direct commit or push.
+- Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
+- Before a step git cannot undo, or a change to security or stored data, ask.
 
 ## Done
 
-Claim done only after seeing it work, and say what you did not check. For an unfamiliar API, read its official docs first. Before a step git cannot undo, or a change to security or stored data, ask.
+Claim done only after seeing it work, and say what you did not check. For an unfamiliar API, read its official docs first.
 
 ## Replies
 
@@ -30,12 +64,8 @@ State what is true now: rewrite or delete, git holds the history. Use plain char
 
 ## Tracker
 
-Issues, plans and specs live in Fibery, space `Dev`, unless the project names another tracker. Search before filing, ask before creating a project, and keep each description short and current.
+Issues, plans and specs live in the tracker, unless the project names another. Search before filing, ask before creating a project, and keep each description short and current.
 
 ## Cleanup
 
 Delete what nothing uses in the session that finds it. Your own temporary files always go. Delete anything else when a search shows no use and git, a command or the trash can restore it, and otherwise name it.
-
-## Commands and secrets
-
-Use bun for JavaScript packages and scripts. Refer to a secret by its name and whether it is set: its value stays out of output, files and replies.
