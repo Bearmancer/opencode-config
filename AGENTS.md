@@ -64,7 +64,17 @@ State what is true now: rewrite or delete, git holds the history. Use plain char
 
 ## Tracker
 
-Issues, plans and specs live in the tracker, unless the project names another. Search before filing, ask before creating a project, and keep each description short and current.
+Issues, plans and specs live in the tracker, unless the project names another.
+
+- Work runs Repo, then Project, then Issue, with written records in `Dev/Document`. Match the Repo by `Dev/GitHub` against the git remote, else by name. Resolve entities by name and keep ids out of files.
+- `Dev/Labels` is a plain array on create and `{add, remove}` on update, `Dev/Blocked By` takes entity ids, and a comment's text is read through its `comment/document-secret`.
+- Search before filing and update the issue that fits. Ask before creating a project.
+- A description holds only what is current: plan, position, findings. Each edit gets a short comment, and comments can hold older answers.
+- A finished issue is Done and stays. Delete one only when it is stale or a duplicate.
+- A rejected request gets the label `wontfix`, the reason in its description and state Canceled. Search those before triaging.
+- Record an approved plan or spec before building. A spec is a `Dev/Document` of type Spec, deleted once its binding decisions reach the repo's docs.
+- Wayfinding: the map is an issue labelled `wayfinder:map`. Each child sets `Dev/Parent Issue` and a `wayfinder:<type>` label and keeps findings in its description. Next is the first unblocked Todo child by `fibery/rank`, set In Progress first. Resolved children are listed under "Decisions so far", dropped ones under "Out of scope".
+- Report each issue you touch by public id and url.
 
 ## Cleanup
 
