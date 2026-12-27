@@ -20,6 +20,9 @@
 	"agents": {
 		"explore": { "permissions": [{ "action": "skill", "resource": "*", "effect": "allow" }] },
 	},
+	"plugins": [
+		"github:Bearmancer/skills#main"
+	],
 	"compaction": {
 		"auto": true,
 		"prune": false,
