@@ -19,14 +19,14 @@ Change a value in a table. The rules below read it from there.
 
 ## Subagent models, Claude Code
 
-| Work                                                  | Agent type      | Model  | Effort |
-| ----------------------------------------------------- | --------------- | ------ | ------ |
-| Lookup, search, summaries                             | Explore         | haiku  | xhigh  |
-| Docs edits, commands, mechanical fixes                | general-purpose | haiku  | xhigh  |
-| Code within one module, visual design                 | general-purpose | sonnet | medium |
-| Cross-module code, debugging, security, verification  | general-purpose | sonnet | high   |
-| Code review, simplification, requirements             | general-purpose | opus   | medium |
-| Planning, architecture                                | Plan            | opus   | high   |
+| Work                                                 | Agent type      | Model  | Effort |
+| ---------------------------------------------------- | --------------- | ------ | ------ |
+| Lookup, search, summaries                            | Explore         | haiku  | xhigh  |
+| Docs edits, commands, mechanical fixes               | general-purpose | haiku  | xhigh  |
+| Code within one module, visual design                | general-purpose | sonnet | medium |
+| Cross-module code, debugging, security, verification | general-purpose | sonnet | high   |
+| Code review, simplification, requirements            | general-purpose | opus   | medium |
+| Planning, architecture                               | Plan            | opus   | high   |
 
 ## Lazy
 
