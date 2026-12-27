@@ -15,6 +15,10 @@
 		{ "action": "edit", "resource": "*/CLAUDE.md", "effect": "deny" },
 		{ "action": "edit", "resource": ".claude/*", "effect": "deny" },
 		{ "action": "edit", "resource": "*/.claude/*", "effect": "deny" },
+		{ "action": "shell", "resource": "gh repo create *", "effect": "deny" },
+		{ "action": "shell", "resource": "gh repo new *", "effect": "deny" },
+		{ "action": "shell", "resource": "gh repo delete *", "effect": "deny" },
+		{ "action": "edit", "resource": "*.agents/skills/*", "effect": "deny" },
 	],
 	// The built-in explore agent starts from deny-all, which leaves out skills.
 	"agents": {
