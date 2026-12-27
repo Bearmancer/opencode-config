@@ -8,3 +8,6 @@
 !/plugins/
 !/hooks/
 node_modules/
+!/.editorconfig
+!/.github/
+!/dprint.json

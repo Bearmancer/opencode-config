@@ -57,8 +57,8 @@
 		},
 	],
 	"plugins": [
-    "@slkiser/opencode-quota"
-  ],
+		"@slkiser/opencode-quota"
+	],
 	"compaction": {
 		"auto": true,
 		"prune": false,
@@ -72,28 +72,70 @@
 		"servers": {
 			"apify": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "apify", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"apify",
+					"--follow"
+				],
 			},
 			"brightdata": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "brightdata", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"brightdata",
+					"--follow"
+				],
 			},
 			"exa": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "exa", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"exa",
+					"--follow"
+				],
 			},
 			"firecrawl": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "firecrawl", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"firecrawl",
+					"--follow"
+				],
 			},
 			"tavily": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "tavily", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"tavily",
+					"--follow"
+				],
 			},
 
 			"zenrows": {
 				"type": "local",
-				"command": ["python", "-I", "C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py", "run", "zenrows", "--follow"],
+				"command": [
+					"python",
+					"-I",
+					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
+					"run",
+					"zenrows",
+					"--follow"
+				],
 			},
 			"codegraph": {
 				"type": "local",
