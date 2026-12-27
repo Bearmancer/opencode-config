@@ -1,5 +1,5 @@
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const RISKY = /\.secrets|\benv\b|environ|printenv|\$env:|process\.env/i;
@@ -11,9 +11,15 @@ const plain = (p) => p?.replace(/^local:/i, "");
 function claudeCall(tool, input, cwd) {
 	if (tool === "read") return { tool_name: "Read", tool_input: { file_path: plain(input.path) }, cwd };
 	if (tool === "grep") {
-		return { tool_name: "Grep", tool_input: { ...input, path: plain(input.path), output_mode: "content" }, cwd };
+		const tool_input = {
+			...input,
+			path: plain(input.path),
+			glob: input.include ?? input.glob,
+			output_mode: "content",
+		};
+		return { tool_name: "Grep", tool_input, cwd };
 	}
-	return { tool_name: shellTool(), tool_input: { command: input.command }, cwd };
+	return { tool_name: shellTool(), tool_input: { command: input.command }, cwd: resolve(cwd, input.workdir ?? ".") };
 }
 
 export default {
