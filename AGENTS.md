@@ -86,8 +86,8 @@ Lines to expect when building this setup again.
 
 | Part                               | Enforces                          | Lines, about |
 | ---------------------------------- | --------------------------------- | ------------ |
-| Claude Code secret guard           | secret values stay out of chat    | 130          |
-| OpenCode secret guard adapter      | the same guard in OpenCode        | 45           |
+| Claude Code secret guard           | secret values stay out of chat    | 815          |
+| OpenCode secret guard adapter      | the same guard in OpenCode        | 60           |
 | Claude Code edit guard             | no edit on a protected branch     | 10           |
 | OpenCode auto-worktree             | one copy of the project per chat  | 55           |
-| Settings and permissions, together | allow and deny lists, keybindings | 260          |
+| Settings and permissions, together | allow and deny lists, keybindings | 270          |
