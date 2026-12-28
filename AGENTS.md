@@ -42,6 +42,13 @@ Do the smallest thing that fully works.
 - Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
 - Before a step git cannot undo, or a change to security or stored data, ask.
 
+## Hooks
+
+- A hook that reads what the agent is about to do, or can refuse it, is a `.mjs` file that bun runs from the hooks folder: `cd ~/.claude/hooks && bun <name>.mjs`. Starting there keeps a project's `bunfig.toml` from switching it off.
+- A hook that runs one fixed command is that command, written in the settings file. Write no `.sh` files.
+- A hook that can refuse sets `"onFailure": "block"`, so a broken guard refuses.
+- OpenCode loads only `.ts` and `.js` files from `plugins/`, so its adapter is a `.js` file that imports the `.mjs` guard.
+
 ## Done
 
 Claim done only after seeing it work, and say what you did not check. For an unfamiliar API, read its official docs first.
