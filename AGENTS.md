@@ -14,8 +14,6 @@ Change a value in a table. The rules below read it from there, and hooks and set
 | Files never read                | `.env`, `.env.*`    |
 | Subagents at once, Claude Code  | 3                   |
 | Subagents at once, OpenCode     | 2                   |
-| Indent                          | tab, 4 wide         |
-| Indent in JSON                  | tab, 2 wide         |
 
 ## Subagent models, Claude Code
 
