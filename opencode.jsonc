@@ -85,11 +85,6 @@
 				"url": "http://127.0.0.1:8787/zenrows",
 				"oauth": false,
 			},
-			"codegraph": {
-				"type": "local",
-				"command": ["codegraph", "serve", "--mcp"],
-				"disabled": false,
-			},
 			"fibery": {
 				"type": "remote",
 				"url": "https://mcp.fibery.io/mcp",
