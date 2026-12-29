@@ -1,14 +1,7 @@
-import { homedir } from "node:os";
-import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { plain, runHook } from "../../lib/claude-hook.js";
 
 const shellTool = () => (/(^|[\\/])(bash|sh|zsh|dash)(\.exe)?$/i.test(process.env.SHELL || "") ? "Bash" : "PowerShell");
-
-const plain = (p) => {
-	if (/^[^\\/:]{2,}:(?!\/\/)/.test(p)) throw new Error("use a path without a local: or machine prefix");
-	if (process.platform !== "win32") return p;
-	return p?.replace(/^\/(?:(?:cygdrive|mnt)\/)?([a-z])(?::[\\/]|:?$|\/)/i, "$1:/");
-};
 
 function claudeCall(tool, input, cwd) {
 	if (tool === "read") return { tool_name: "Read", tool_input: { file_path: plain(input.path) }, cwd };
@@ -31,28 +24,24 @@ function claudeCall(tool, input, cwd) {
 export default {
 	id: "secret-guard",
 	async setup(ctx) {
-		let decide;
-		try {
-			({ decide } = await import(pathToFileURL(join(homedir(), ".claude/hooks/secret-guard.mjs")).href));
-		} catch (error) {
-			decide = () => {
-				throw error;
-			};
-		}
 		await ctx.tool.hook("execute.before", async (event) => {
 			const tool = String(event.tool);
 			const input = (tool.startsWith("automation_") ? event.input?.action : event.input) || {};
 			if (!["shell", "bash", "read", "grep"].includes(tool) && input.type !== "shell") return;
-			let verdict;
+			let output;
 			try {
 				const session = await ctx.session.get({ sessionID: event.sessionID }).catch(() => null);
-				verdict = decide(claudeCall(tool, input, session?.location?.directory ?? ctx.location.directory));
+				const cwd = session?.location?.directory ?? ctx.location.directory;
+				output = await runHook("secret-guard", claudeCall(tool, input, cwd));
 			} catch (error) {
 				throw new Error(
 					`secret-guard could not check this call (${error.message}), so it is blocked: do not print secret values.`,
 				);
 			}
-			if (verdict.decision === "deny") throw new Error(`secret-guard: ${verdict.reason}`);
+			const verdict = output.hookSpecificOutput;
+			if (verdict?.permissionDecision === "deny") {
+				throw new Error(`secret-guard: ${verdict.permissionDecisionReason}`);
+			}
 		});
 	},
 };
