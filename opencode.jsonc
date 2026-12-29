@@ -56,71 +56,34 @@
 	"mcp": {
 		"servers": {
 			"apify": {
-				"type": "local",
-				"command": [
-					"python",
-					"-I",
-					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
-					"run",
-					"apify",
-					"--follow"
-				],
+				"type": "remote",
+				"url": "http://127.0.0.1:8787/apify",
+				"oauth": false,
 			},
 			"brightdata": {
-				"type": "local",
-				"command": [
-					"python",
-					"-I",
-					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
-					"run",
-					"brightdata",
-					"--follow"
-				],
+				"type": "remote",
+				"url": "http://127.0.0.1:8787/brightdata",
+				"oauth": false,
 			},
 			"exa": {
-				"type": "local",
-				"command": [
-					"python",
-					"-I",
-					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
-					"run",
-					"exa",
-					"--follow"
-				],
+				"type": "remote",
+				"url": "http://127.0.0.1:8787/exa",
+				"oauth": false,
 			},
 			"firecrawl": {
-				"type": "local",
-				"command": [
-					"python",
-					"-I",
-					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
-					"run",
-					"firecrawl",
-					"--follow"
-				],
+				"type": "remote",
+				"url": "http://127.0.0.1:8787/firecrawl",
+				"oauth": false,
 			},
 			"tavily": {
-				"type": "local",
-				"command": [
-					"python",
-					"-I",
-					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
-					"run",
-					"tavily",
-					"--follow"
-				],
+				"type": "remote",
+				"url": "http://127.0.0.1:8787/tavily",
+				"oauth": false,
 			},
-
 			"zenrows": {
-				"type": "local",
-				"command": [
-					"python",
-					"-I",
-					"C:/Users/Lance/.agents/skills/mcp-key-rotation/rotate.py",
-					"run",
-					"zenrows",
-					"--follow"
-				],
+				"type": "remote",
+				"url": "http://127.0.0.1:8787/zenrows",
+				"oauth": false,
 			},
 			"codegraph": {
 				"type": "local",
