@@ -6,7 +6,7 @@ const header = /^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$/;
 
 const targets = (tool, input) =>
 	tool === "patch"
-		? String(input.patchText).split("\n").flatMap((line) => line.trim().match(header)?.[1] ?? [])
+		? String(input.patchText).split("\n").flatMap((line) => line.trim().match(header)?.[1].trim() ?? [])
 		: [input.path];
 
 export default {
