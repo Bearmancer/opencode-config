@@ -3,6 +3,7 @@
 !/AGENTS.md
 !/opencode.jsonc
 !/cli.json
+!/lib/
 !/plugins/
 node_modules/
 !/.editorconfig

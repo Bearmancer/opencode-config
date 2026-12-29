@@ -47,7 +47,7 @@ Do the smallest thing that fully works.
 - A hook that reads what the agent is about to do, or can refuse it, is a `.mjs` file that bun runs from the hooks folder: `cd ~/.claude/hooks && bun <name>.mjs`. Starting there keeps a project's `bunfig.toml` from switching it off.
 - A hook that runs one fixed command is that command, written in the settings file. Write no `.sh` files.
 - A hook that can refuse sets `"onFailure": "block"`, so a broken guard refuses.
-- OpenCode loads only `.ts` and `.js` files from `plugins/`, so its adapter is a `.js` file that imports the `.mjs` guard.
+- OpenCode loads only `.ts` and `.js` files from `plugins/`, so each adapter is a `.js` file that runs the `.mjs` guard with bun, as the Claude settings do.
 
 ## Done
 
@@ -92,7 +92,8 @@ Lines to expect when building this setup again.
 | Part                               | Enforces                          | Lines, about |
 | ---------------------------------- | --------------------------------- | ------------ |
 | Claude Code secret guard           | secret values stay out of chat    | 815          |
-| OpenCode secret guard adapter      | the same guard in OpenCode        | 60           |
+| OpenCode secret guard adapter      | the same guard in OpenCode        | 75           |
+| OpenCode edit and question guards  | the same two hooks in OpenCode    | 65           |
 | Claude Code edit guard             | no edit on a protected branch     | 10           |
 | OpenCode auto-worktree             | one copy of the project per chat  | 55           |
 | Settings and permissions, together | allow and deny lists, keybindings | 270          |
