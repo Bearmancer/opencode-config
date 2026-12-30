@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
-import { plain, runHook } from "../../lib/claude-hook.js";
+import { runHook } from "../../lib/claude-hook.js";
+import { plain } from "../../lib/plain-path.js";
 
 const shellTool = () => (/(^|[\\/])(bash|sh|zsh|dash)(\.exe)?$/i.test(process.env.SHELL || "") ? "Bash" : "PowerShell");
 

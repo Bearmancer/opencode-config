@@ -1,6 +1,7 @@
 import { homedir } from "node:os";
 import { resolve } from "node:path";
-import { plain, runHook } from "../../lib/claude-hook.js";
+import { runHook } from "../../lib/claude-hook.js";
+import { plain } from "../../lib/plain-path.js";
 
 const header = /^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$/;
 
