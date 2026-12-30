@@ -44,6 +44,10 @@
 				"url": "http://127.0.0.1:8787/brightdata",
 				"oauth": false,
 			},
+			"browse": {
+				"type": "local",
+				"command": ["browse", "mcp", "--tools", "all"],
+			},
 			"exa": {
 				"type": "remote",
 				"url": "http://127.0.0.1:8787/exa",
