@@ -55,7 +55,7 @@ Claim done only after seeing it work, and say what you did not check. For an unf
 
 ## Replies
 
-Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line that starts with `pwsh`, and copies nothing back.
+Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short command, as typed at a PowerShell 7 prompt with no `pwsh` in front, and copies nothing back.
 
 Explain when the owner asks or needs the reason to judge: the question and its answer, the root cause, and what would differ without it.
 
