@@ -39,7 +39,7 @@ Do the smallest thing that fully works.
 ## Safety
 
 - Work on a branch and open a pull request: protected branches take no direct commit or push.
-- Merge only once the change is proven to work, always by squash, then set its issue Done.
+- Merge only once the change is proven to work, always by squash.
 - Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
 - Before a step git cannot undo, or a change to security or stored data, ask.
 
@@ -55,7 +55,6 @@ Do the smallest thing that fully works.
 - Keep the bare minimum of tests.
 - Run the ones that cover the edit.
 - Never skip a test to get a green run.
-- A test asserts the correct behaviour.
 - Code gets no interface or public member only for a test.
 
 ## Done
@@ -84,7 +83,7 @@ Issues, plans and specs live in the tracker, unless the project names another.
 - `Dev/Labels` is a plain array on create and `{add, remove}` on update, `Dev/Blocked By` takes entity ids, and a comment's text is read through its `comment/document-secret`.
 - Search before filing and update the issue that fits. Ask before creating a project.
 - A description holds only what is current: plan, position, findings. Each edit gets a short comment, and comments can hold older answers.
-- A finished issue is Done and stays. Delete one only when it is stale or a duplicate.
+- A finished issue is Done and stays; a code change is finished once merged. Delete one only when it is stale or a duplicate.
 - A rejected request gets the label `wontfix`, the reason in its description and state Canceled. Search those before triaging.
 - Record an approved plan or spec before building. A spec is a `Dev/Document` of type Spec, deleted once its binding decisions reach the repo's docs.
 - Wayfinding: the map is an issue labelled `wayfinder:map`. Each child sets `Dev/Parent Issue` and a `wayfinder:<type>` label and keeps findings in its description. Next is the first unblocked Todo child by `fibery/rank`, set In Progress first. Resolved children are listed under "Decisions so far", dropped ones under "Out of scope".
