@@ -32,7 +32,7 @@ Do the smallest thing that fully works.
 
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
 - Prove a change by running it once and reading the output. That run is the whole check: leave no test behind.
-- Let names carry the meaning. Code and config hold no comments, and comments go from the lines you edit.
+- Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
 - Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table and never more at once than the values table says.
 - Start building. Write a plan, spec or review when the owner asks for one.
 
@@ -55,7 +55,7 @@ Claim done only after seeing it work, and say what you did not check. For an unf
 
 ## Replies
 
-Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is one line ready to paste, with absolute paths.
+Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line that starts with `pwsh`, and copies nothing back.
 
 Explain when the owner asks or needs the reason to judge: the question and its answer, the root cause, and what would differ without it.
 
@@ -84,16 +84,3 @@ Issues, plans and specs live in the tracker, unless the project names another.
 ## Cleanup
 
 Delete what nothing uses in the session that finds it. Your own temporary files always go. Delete anything else when a search shows no use and git, a command or the trash can restore it, and otherwise name it.
-
-## Code these rules rely on
-
-Lines to expect when building this setup again.
-
-| Part                               | Enforces                          | Lines, about |
-| ---------------------------------- | --------------------------------- | ------------ |
-| Claude Code secret guard           | secret values stay out of chat    | 815          |
-| OpenCode secret guard adapter      | the same guard in OpenCode        | 75           |
-| OpenCode edit and question guards  | the same two hooks in OpenCode    | 65           |
-| Claude Code edit guard             | no edit on a protected branch     | 10           |
-| OpenCode auto-worktree             | one copy of the project per chat  | 55           |
-| Settings and permissions, together | allow and deny lists, keybindings | 270          |
