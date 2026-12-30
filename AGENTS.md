@@ -39,6 +39,7 @@ Do the smallest thing that fully works.
 ## Safety
 
 - Work on a branch and open a pull request: protected branches take no direct commit or push.
+- Merge only once the change is proven to work, always by squash, then set its issue Done.
 - Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
 - Before a step git cannot undo, or a change to security or stored data, ask.
 
