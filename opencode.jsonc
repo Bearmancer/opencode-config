@@ -24,7 +24,7 @@
 	},
 	"plugins": [
 		"@slkiser/opencode-quota",
-		"github:Bearmancer/skills#main"
+		"github:Bearmancer/bearmancer-skills#main"
 	],
 	"compaction": {
 		"auto": true,
