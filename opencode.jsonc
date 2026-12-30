@@ -6,7 +6,6 @@
 		{ "action": "external_directory", "resource": "*", "effect": "allow" },
 		{ "action": "read", "resource": "*.env", "effect": "deny" },
 		{ "action": "read", "resource": "*.env.*", "effect": "deny" },
-		{ "action": "read", "resource": "*.env.example", "effect": "allow" },
 		{ "action": "read", "resource": "*/.secrets/*", "effect": "deny" },
 		{ "action": "edit", "resource": "AGENTS.md", "effect": "deny" },
 		{ "action": "edit", "resource": "*/AGENTS.md", "effect": "deny" },

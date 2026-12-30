@@ -31,14 +31,15 @@ Change a value in a table. The rules below read it from there, and hooks and set
 Do the smallest thing that fully works.
 
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
-- Prove a change by running it once and reading the output. A test may be written to check the edit at hand, then deleted before the pull request: none is kept to run on all of them.
 - Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
 - Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table and never more at once than the values table says.
 - Start building. Write a plan, spec or review when the owner asks for one.
+- Handle a case only when real data, a real run or a report shows it: look first.
 
 ## Safety
 
 - Work on a branch and open a pull request: protected branches take no direct commit or push.
+- Merge only once the change is proven to work, always by squash.
 - Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
 - Before a step git cannot undo, or a change to security or stored data, ask.
 
@@ -49,13 +50,20 @@ Do the smallest thing that fully works.
 - A hook that can refuse sets `"onFailure": "block"`, so a broken guard refuses.
 - OpenCode loads only `.ts` and `.js` files from `plugins/`, so each adapter is a `.js` file that runs the `.mjs` guard with bun, as the Claude settings do.
 
+## Tests
+
+- Keep the bare minimum of tests.
+- Run the ones that cover the edit.
+- Never skip a test to get a green run.
+- Code gets no interface or public member only for a test.
+
 ## Done
 
 Claim done only after seeing it work, and say what you did not check. For an unfamiliar API, read its official docs first.
 
 ## Replies
 
-Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line that starts with `pwsh`, and copies nothing back.
+Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line, as typed at a PowerShell 7 prompt, and copies nothing back.
 
 Explain when the owner asks or needs the reason to judge: the question and its answer, the root cause, and what would differ without it.
 
@@ -75,7 +83,7 @@ Issues, plans and specs live in the tracker, unless the project names another.
 - `Dev/Labels` is a plain array on create and `{add, remove}` on update, `Dev/Blocked By` takes entity ids, and a comment's text is read through its `comment/document-secret`.
 - Search before filing and update the issue that fits. Ask before creating a project.
 - A description holds only what is current: plan, position, findings. Each edit gets a short comment, and comments can hold older answers.
-- A finished issue is Done and stays. Delete one only when it is stale or a duplicate.
+- A finished issue is Done and stays; a code change is finished once merged. Delete one only when it is stale or a duplicate.
 - A rejected request gets the label `wontfix`, the reason in its description and state Canceled. Search those before triaging.
 - Record an approved plan or spec before building. A spec is a `Dev/Document` of type Spec, deleted once its binding decisions reach the repo's docs.
 - Wayfinding: the map is an issue labelled `wayfinder:map`. Each child sets `Dev/Parent Issue` and a `wayfinder:<type>` label and keeps findings in its description. Next is the first unblocked Todo child by `fibery/rank`, set In Progress first. Resolved children are listed under "Decisions so far", dropped ones under "Out of scope".
