@@ -38,6 +38,7 @@ Do the smallest thing that fully works.
 ## Safety
 
 - Work on a branch and open a pull request: protected branches take no direct commit or push.
+- Merge only once the change is proven to work, always by squash, then set its issue Done.
 - Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
 - Before a step git cannot undo, or a change to security or stored data, ask.
 
@@ -62,7 +63,7 @@ Claim done only after seeing it work, and say what you did not check. For an unf
 
 ## Replies
 
-Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line that starts with `pwsh`, and copies nothing back.
+Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line, as typed at a PowerShell 7 prompt, and copies nothing back.
 
 Explain when the owner asks or needs the reason to judge: the question and its answer, the root cause, and what would differ without it.
 
