@@ -31,7 +31,7 @@ Change a value in a table. The rules below read it from there, and hooks and set
 Do the smallest thing that fully works.
 
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
-- Prove a change by running it once and reading the output. A test may be written to check the edit at hand, then deleted before the pull request: none is kept to run on all of them.
+- Prove a change by running it once and reading the output.
 - Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
 - Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table and never more at once than the values table says.
 - Start building. Write a plan, spec or review when the owner asks for one.
@@ -48,6 +48,14 @@ Do the smallest thing that fully works.
 - A hook that runs one fixed command is that command, written in the settings file. Write no `.sh` files.
 - A hook that can refuse sets `"onFailure": "block"`, so a broken guard refuses.
 - OpenCode loads only `.ts` and `.js` files from `plugins/`, so each adapter is a `.js` file that runs the `.mjs` guard with bun, as the Claude settings do.
+
+## Tests
+
+- A test may be written to check the edit at hand, then deleted before the pull request: none is kept to run on all of them.
+- Of the tests that exist, run the ones that cover the edit.
+- Never skip a test to get a green run. Change or delete an existing one only when the behaviour it checks changes or the owner asks.
+- A test asserts the correct behaviour and never locks in a bug.
+- Code gets no interface or public member only for a test.
 
 ## Done
 
