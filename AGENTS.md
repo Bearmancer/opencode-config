@@ -34,6 +34,7 @@ Do the smallest thing that fully works.
 - Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
 - Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table and never more at once than the values table says.
 - Start building. Write a plan, spec or review when the owner asks for one.
+- Handle a case only when real data, a real run or a report shows it: look first.
 
 ## Safety
 
