@@ -53,6 +53,9 @@ Do the smallest thing that fully works.
 - Keep the bare minimum of tests.
 - Run the ones that cover the edit.
 - Never skip a test to get a green run.
+- Ask before changing or removing a committed test.
+- A test expects the right behaviour: report a bug instead of locking it in.
+- Delete temporary tests before the pull request.
 - Code gets no interface or public member only for a test.
 
 ## Done
