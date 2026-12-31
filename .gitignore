@@ -1,10 +1,12 @@
 /*
 !/.gitignore
+!/.github/
 !/AGENTS.md
 !/opencode.jsonc
 !/cli.json
 !/lib/
 !/plugins/
+!/scripts/
 node_modules/
 !/.editorconfig
 !/dprint.json
