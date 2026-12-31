@@ -12,8 +12,6 @@ Change a value in a table. The rules below read it from there, and hooks and set
 | Protected branches              | main, master        |
 | Secrets folder                  | `~/.secrets`        |
 | Files never read                | `.env`, `.env.*`    |
-| Subagents at once, Claude Code  | 3                   |
-| Subagents at once, OpenCode     | 2                   |
 
 ## Subagent models, Claude Code
 
@@ -32,7 +30,7 @@ Do the smallest thing that fully works.
 
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
 - Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
-- Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table and never more at once than the values table says.
+- Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table.
 - Start building. Write a plan, spec or review when the owner asks for one.
 - Handle a case only when real data, a real run or a report shows it: look first.
 
