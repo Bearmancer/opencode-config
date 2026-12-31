@@ -31,16 +31,19 @@ Do the smallest thing that fully works.
 
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
 - Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
-- Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table, and in OpenCode never more at once than the values table says.
+- Work alone, one job at a time. Use a subagent when the owner asks or a search would flood your context, picked from the model table, and in OpenCode never more at once than the values table says.
+- Run a long job in the background, check it every 30 minutes, and report only trouble or its end.
+- What is on disk decides what is left to do: check it before starting or resuming, and never repeat finished work.
+- No search tool is the default. When one fails for credits or a limit, use another at once.
 - Start building. Write a plan, spec or review when the owner asks for one.
 - Handle a case only when real data, a real run or a report shows it: look first.
 
 ## Safety
 
 - Work on a branch and open a pull request: protected branches take no direct commit or push.
-- Merge only once the change is proven to work, always by squash.
+- Merge without asking once the change is proven to work, always by squash.
 - Refer to a secret by its name and whether it is set. Values from the secrets folder, environment variables and files never read stay out of output, files and replies.
-- Before a step git cannot undo, or a change to security or stored data, ask.
+- Ask before a change to security or a step nothing can undo. Before new code first changes stored data (a database, its cloud copy, music files, tracker or GitHub records), show its result on a copy and get one yes. Routine use after that does not ask.
 
 ## Hooks
 
@@ -94,3 +97,5 @@ Issues, plans and specs live in the tracker, unless the project names another.
 ## Cleanup
 
 Delete what nothing uses in the session that finds it. Your own temporary files always go. Delete anything else when a search shows no use and git, a command or the trash can restore it, and otherwise name it.
+
+Keep one folder per repository, no backups, and no branch once its pull request is merged or closed. Stop a leftover process that blocks the work.
