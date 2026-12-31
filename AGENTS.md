@@ -12,7 +12,6 @@ Change a value in a table. The rules below read it from there, and hooks and set
 | Protected branches              | main, master        |
 | Secrets folder                  | `~/.secrets`        |
 | Files never read                | `.env`, `.env.*`    |
-| Subagents at once, Claude Code  | 3                   |
 | Subagents at once, OpenCode     | 2                   |
 
 ## Subagent models, Claude Code
@@ -32,7 +31,7 @@ Do the smallest thing that fully works.
 
 - Reuse what exists, then the standard library, then an edit to an existing file. Add a file, abstraction, option or dependency only when the task fails without it.
 - Let names carry the meaning. A file may open with a header that says what it is for. Code and config hold no other comments, and those go from the lines you edit.
-- Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table and never more at once than the values table says.
+- Work alone. Use a subagent when the owner asks or a search would flood your context, picked from the model table, and in OpenCode never more at once than the values table says.
 - Start building. Write a plan, spec or review when the owner asks for one.
 - Handle a case only when real data, a real run or a report shows it: look first.
 
@@ -55,6 +54,9 @@ Do the smallest thing that fully works.
 - Keep the bare minimum of tests.
 - Run the ones that cover the edit.
 - Never skip a test to get a green run.
+- Ask before changing or removing a committed test.
+- A test expects the right behaviour: report a bug instead of locking it in.
+- Delete temporary tests before the pull request.
 - Code gets no interface or public member only for a test.
 
 ## Done
@@ -63,7 +65,7 @@ Claim done only after seeing it work, and say what you did not check. For an unf
 
 ## Replies
 
-Report: the result first, then only what changes the owner's next step. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line, as typed at a PowerShell 7 prompt, and copies nothing back.
+Report: the result first, then only what changes the owner's next step. Use plain words, and name a thing by what it does before any internal name. Give errors, security warnings and destructive confirmations in full. A step only the owner can run is a script you save, verbose and with a try/catch, that writes its output to a file you then read. The owner gets one short line, as typed at a PowerShell 7 prompt, and copies nothing back.
 
 Explain when the owner asks or needs the reason to judge: the question and its answer, the root cause, and what would differ without it.
 
