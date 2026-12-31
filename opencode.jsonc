@@ -16,6 +16,7 @@
 		{ "action": "shell", "resource": "gh repo create *", "effect": "deny" },
 		{ "action": "shell", "resource": "gh repo new *", "effect": "deny" },
 		{ "action": "shell", "resource": "gh repo delete *", "effect": "deny" },
+		{ "action": "shell", "resource": "git * --no-verify*", "effect": "deny" },
 		{ "action": "edit", "resource": "*.agents/skills/*", "effect": "deny" },
 	],
 	"agents": {
