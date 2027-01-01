@@ -90,7 +90,7 @@ Issues, plans and specs live in the tracker, unless the project names another.
 - A description holds only what is current: plan, position, findings. Each edit gets a short comment, and comments can hold older answers.
 - A finished issue is Done and stays; a code change is finished once merged. Delete one only when it is stale or a duplicate.
 - A rejected request gets the label `wontfix`, the reason in its description and state Canceled. Search those before triaging.
-- Record an approved plan or spec before building. A spec is a `Dev/Document` of type Spec, deleted once its binding decisions reach the repo's docs.
+- Record an approved plan or spec before building. A spec is a `Dev/Document` of type Spec.
 - Wayfinding: the map is an issue labelled `wayfinder:map`. Each child sets `Dev/Parent Issue` and a `wayfinder:<type>` label and keeps findings in its description. Next is the first unblocked Todo child by `fibery/rank`, set In Progress first. Resolved children are listed under "Decisions so far", dropped ones under "Out of scope".
 - Report each issue you touch by public id and url.
 
