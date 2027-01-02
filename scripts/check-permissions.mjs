@@ -16,6 +16,8 @@ const retained = [
 	["shell", "gh repo new *"],
 	["shell", "gh repo delete *"],
 	["shell", "git * --no-verify*"],
+	["shell", "*powershell*"],
+	["shell", "*pwsh*"],
 ];
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -17,6 +17,10 @@
 		{ "action": "shell", "resource": "gh repo new *", "effect": "deny" },
 		{ "action": "shell", "resource": "gh repo delete *", "effect": "deny" },
 		{ "action": "shell", "resource": "git * --no-verify*", "effect": "deny" },
+		{ "action": "shell", "resource": "*powershell*", "effect": "deny" },
+		{ "action": "shell", "resource": "*pwsh*", "effect": "deny" },
+		{ "action": "shell", "resource": "powershell -NoProfile -ExecutionPolicy Bypass -File ?:*.ps1", "effect": "allow" },
+		{ "action": "shell", "resource": "pwsh -NoProfile -ExecutionPolicy Bypass -File ?:*.ps1", "effect": "allow" },
 		{ "action": "edit", "resource": "*.agents/skills/*", "effect": "deny" },
 	],
 	"agents": {
